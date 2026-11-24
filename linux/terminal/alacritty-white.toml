@@ -1,0 +1,42 @@
+# RetroTerm White for Alacritty
+[font]
+size = 12.0
+normal = { family = "Inconsolata" }
+
+[window]
+padding = { x = 14, y = 14 }
+
+[cursor]
+style = { shape = "Block", blinking = "Never" }
+
+[colors.primary]
+background = "#08090D"
+foreground = "#E8EEFF"
+
+[colors.cursor]
+cursor = "#E8EEFF"
+text = "#08090D"
+
+[colors.selection]
+background = "#3A4152"
+text = "#FFFFFF"
+
+[colors.normal]
+black = "#08090D"
+red = "#FF5F46"
+green = "#9FE8B0"
+yellow = "#F2D98A"
+blue = "#8FB0FF"
+magenta = "#C9A6FF"
+cyan = "#8FE3EE"
+white = "#C4CAD8"
+
+[colors.bright]
+black = "#5C6375"
+red = "#FF8A73"
+green = "#C2F5CF"
+yellow = "#FFEBB0"
+blue = "#B5CBFF"
+magenta = "#DEC6FF"
+cyan = "#BDF2F8"
+white = "#FFFFFF"

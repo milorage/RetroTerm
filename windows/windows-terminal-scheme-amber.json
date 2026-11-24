@@ -1,0 +1,23 @@
+{
+    "name":  "RetroTerm Amber",
+    "background":  "#100900",
+    "foreground":  "#FFB000",
+    "cursorColor":  "#FFB000",
+    "selectionBackground":  "#8C5A00",
+    "black":  "#100900",
+    "brightBlack":  "#8C5A00",
+    "red":  "#FF4632",
+    "brightRed":  "#FF7058",
+    "green":  "#C8D400",
+    "brightGreen":  "#E0EC40",
+    "yellow":  "#FFB000",
+    "brightYellow":  "#FFCC40",
+    "blue":  "#D98A2B",
+    "brightBlue":  "#F0A850",
+    "purple":  "#E0A060",
+    "brightPurple":  "#F0C090",
+    "cyan":  "#FFC860",
+    "brightCyan":  "#FFDC90",
+    "white":  "#FFD27A",
+    "brightWhite":  "#FFF0D0"
+}

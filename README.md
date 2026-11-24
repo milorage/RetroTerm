@@ -1,0 +1,89 @@
+# RetroTerm
+
+Green/amber phosphor-terminal desktop for **Windows, macOS and Linux**:
+
+- **SYSMON.EXE**: CPU (with history graph), memory, uptime, and drives. Drives are detected
+  automatically: USB, external and network drives appear when connected and disappear when removed.
+- **WEATHER.EXE**: Open-Meteo forecast for ZIP 20170 (Herndon VA), °F, dot-matrix icons, 4-day outlook.
+- **NEWSFEED.EXE**: security-news ticker (hacks, breaches, ransomware, exploits) from 7 RSS feeds,
+  with tags, a search box, and CLR/WEB buttons. Outage headlines get an OUTAGE tag, and the footer counts
+  them over 7 days ("OUTAGES 7D: n"); the counter turns the warning color at 3 or more.
+- **Claude Terminal**: Claude Code in a green or amber phosphor terminal.
+- **Icons**: dot-matrix icons for Documents, Downloads, Pictures, Music and Videos, plus the
+  Claude Terminal and SomaFM launchers.
+
+| | Windows | macOS | Linux |
+|---|---|---|---|
+| Widgets | Rainmeter (`Documents\Rainmeter\Skins\RetroTerm`) | Übersicht | Conky (Lua + Cairo) |
+| Folder icons | `desktop.ini` | Finder custom icons | icon theme *RetroTerm-Green / -Amber* |
+| Claude terminal | Windows Terminal profile | iTerm2 profile (Terminal.app fallback) | kitty / alacritty / konsole / gnome-terminal / xfce4-terminal / xterm |
+| CRT effect | built in (`retroTerminalEffect`) | optional: cool-retro-term | optional: cool-retro-term (`crt = true`) |
+
+## Install
+
+Copy the `macos` or `linux` folder to the machine (USB stick, cloud drive, `scp`...), then:
+
+```sh
+# macOS
+bash macos/install.sh                 # --theme amber  --no-folder-icons
+# Linux (any distro: apt, dnf, pacman, zypper, xbps, apk)
+bash linux/install.sh                 # --theme amber  --no-icons  --no-packages  --no-autostart
+```
+
+Each folder also has an `uninstall.sh`. It restores the previous icons/icon theme. On Linux, add
+`--purge` to remove your settings too.
+
+### Linux notes
+- Needs Conky with Lua + Cairo. The installer picks the right package (`conky-all` on Debian/Ubuntu/Kali/Parrot).
+- Clicking (headlines, drives, search box, buttons) needs **Conky 1.19+**. Older versions draw everything but ignore clicks.
+- X11 sessions work everywhere. On Wayland the widgets run through XWayland; on GNOME Wayland they may not stay behind windows.
+- Control: `retroterm start | stop | restart | status | theme green|amber`
+- Settings: `~/.config/retroterm/config.lua` (location, feeds, positions, theme, `crt = true`).
+
+### macOS notes
+- Settings: `~/Library/Application Support/Übersicht/widgets/retroterm.widget/lib/config.js`.
+- Tick *Launch Übersicht when I log in* in Übersicht's preferences.
+- macOS may ask Terminal for permission to change the Documents/Downloads icons. Allow it, or use `--no-folder-icons`.
+- Claude Terminal: `~/Applications/Claude Terminal.app`. It uses iTerm2 if installed, otherwise recolors Terminal.app.
+
+## Fonts
+Windows uses **Consolas**. macOS and Linux use Consolas if you have it, otherwise **Inconsolata** (installed for you), which looks very close.
+Small width differences are possible.
+
+## Changing the art or colors
+Everything is generated from two files, so all platforms stay identical:
+
+- `shared/icon-grids.json`: every pixel icon (16×16; `#` bright, `+` dim)
+- `shared/palette.json`: widget and terminal colors
+
+Rebuild on Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build-icons.ps1            # .ico, .icns, Linux icon themes, widget grids
+powershell -ExecutionPolicy Bypass -File tools\build-terminal-themes.ps1  # all terminal schemes
+powershell -ExecutionPolicy Bypass -File tools\build-rainmeter-variants.ps1  # Rainmeter *-Amber/-White/-Cyberpunk.ini
+powershell -ExecutionPolicy Bypass -File tools\build-vlc-skins.ps1        # players\vlc\RetroTerm-*.vlt (VLC skins, Windows/Linux)
+powershell -ExecutionPolicy Bypass -File tools\build-player-themes.ps1    # players\musikcube\retroterm_*.json
+```
+
+Themes: **green** (P1), **amber** (P3), **white** (IBM P4), **cyberpunk** (cyan/magenta). Adding a theme to
+`palette.json` and re-running the two scripts gives it a Rainmeter variant and a scheme for every terminal.
+The Tauri app keeps its own copy of the colors in `app/src-tauri/default-config.json` (same values).
+In Rainmeter, switch with right-click a skin > Variants. After adding new variant files, use Rainmeter's
+*Refresh all* first, then choose the variant by name. Rainmeter stores the active variant as a position in the
+sorted file list, so new files can shift which one loads.
+
+## Layout
+
+```
+shared/        icon-grids.json, palette.json   (source of truth)
+tools/         build-icons.ps1, build-terminal-themes.ps1, icon-lib.ps1
+windows/       Windows Terminal scheme copies (the skins live in Documents\Rainmeter\Skins\RetroTerm)
+macos/         install.sh, uninstall.sh, retroterm.widget/ (Übersicht), icons/*.icns, terminal/
+linux/         install.sh, uninstall.sh, conky/, lua/, bin/, icons/ (icon themes), terminal/
+```
+
+## Test status (2026-11-15)
+- Windows: running daily. Drive detection was tested by mapping and removing a drive letter.
+- macOS and Linux: written and checked on Windows (shell syntax, generated files), but **not yet run
+  on a real Mac or Linux desktop**. Expect a round of small fixes on first run.

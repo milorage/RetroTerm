@@ -1,0 +1,23 @@
+{
+    "name":  "RetroTerm White",
+    "background":  "#08090D",
+    "foreground":  "#E8EEFF",
+    "cursorColor":  "#E8EEFF",
+    "selectionBackground":  "#3A4152",
+    "black":  "#08090D",
+    "brightBlack":  "#5C6375",
+    "red":  "#FF5F46",
+    "brightRed":  "#FF8A73",
+    "green":  "#9FE8B0",
+    "brightGreen":  "#C2F5CF",
+    "yellow":  "#F2D98A",
+    "brightYellow":  "#FFEBB0",
+    "blue":  "#8FB0FF",
+    "brightBlue":  "#B5CBFF",
+    "purple":  "#C9A6FF",
+    "brightPurple":  "#DEC6FF",
+    "cyan":  "#8FE3EE",
+    "brightCyan":  "#BDF2F8",
+    "white":  "#C4CAD8",
+    "brightWhite":  "#FFFFFF"
+}

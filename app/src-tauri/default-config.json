@@ -1,0 +1,53 @@
+{
+  "theme": "green",
+  "themes": {
+    "green":     { "name": "Green phosphor (P1)",       "fg": [51, 255, 102],  "dim": [25, 120, 50],   "bg": [4, 14, 6],   "warn": [255, 90, 60] },
+    "amber":     { "name": "Amber phosphor (P3)",       "fg": [255, 176, 0],   "dim": [140, 90, 0],    "bg": [16, 9, 0],   "warn": [255, 70, 50] },
+    "white":     { "name": "IBM white phosphor (P4)",   "fg": [232, 238, 255], "dim": [118, 126, 145], "bg": [8, 9, 13],   "warn": [255, 95, 70] },
+    "cyberpunk": { "name": "Cyberpunk (cyan/magenta)",  "fg": [0, 240, 255],   "dim": [230, 0, 160],   "bg": [12, 3, 22],  "warn": [255, 225, 0] }
+  },
+  "panels": {
+    "weather": { "show": true, "theme": "" },
+    "sysmon": { "show": true, "theme": "" },
+    "news": { "show": true, "theme": "" }
+  },
+  "font": "RetroTerm Mono",
+  "fontSize": 16,
+  "position": {
+    "weather": { "top": 40, "right": 20 },
+    "sysmon": { "top": 390, "right": 20 },
+    "news": { "top": 40, "right": 380 }
+  },
+  "sysmon": {
+    "warnAt": 90,
+    "maxDrives": 10,
+    "drivePoll": 3,
+    "labels": {
+      "C:\\": "OS",
+      "/": "ROOT",
+      "/home": "HOME",
+      "/System/Volumes/Data": "MAC HD"
+    }
+  },
+  "weather": {
+    "zip": "20170",
+    "place": "HERNDON VA",
+    "lat": 38.9696,
+    "lon": -77.3861,
+    "pollMinutes": 15
+  },
+  "news": {
+    "pollMinutes": 15,
+    "items": 7,
+    "tickerCharsPerSecond": 4,
+    "feeds": [
+      { "src": "BLEEPINGCOMPUTER", "url": "https://www.bleepingcomputer.com/feed/" },
+      { "src": "HACKERNEWS", "url": "https://feeds.feedburner.com/TheHackersNews" },
+      { "src": "KREBS", "url": "https://krebsonsecurity.com/feed/" },
+      { "src": "DATABREACHES", "url": "https://databreaches.net/feed/" },
+      { "src": "THE RECORD", "url": "https://therecord.media/feed" },
+      { "src": "SECURITYWEEK", "url": "https://www.securityweek.com/feed/" },
+      { "src": "DARKREADING", "url": "https://www.darkreading.com/rss.xml" }
+    ]
+  }
+}

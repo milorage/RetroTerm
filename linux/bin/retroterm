@@ -1,0 +1,61 @@
+#!/bin/sh
+# retroterm - control the RetroTerm desktop widgets (Conky)
+#   retroterm start | stop | restart | status
+#   retroterm theme green|amber      (widgets, icon theme and Claude terminal)
+SHARE="$HOME/.local/share/retroterm"
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/retroterm/config.lua"
+
+stop() { pkill -f "conky -c $SHARE/conky/" 2>/dev/null; return 0; }
+
+start() {
+  if ! command -v conky >/dev/null 2>&1; then echo "retroterm: conky is not installed (run install.sh)" >&2; exit 1; fi
+  if [ -z "${DISPLAY:-}" ]; then
+    echo "retroterm: no X11 display found. On Wayland the widgets need XWayland (DISPLAY must be set)." >&2
+    exit 1
+  fi
+  stop
+  for w in weather sysmon news; do
+    conky -c "$SHARE/conky/$w.conf" -d >/dev/null 2>&1
+  done
+}
+
+current_theme() { sed -n "s/^[[:space:]]*theme[[:space:]]*=[[:space:]]*'\([a-z]*\)'.*/\1/p" "$CONF" 2>/dev/null | head -n1; }
+
+set_icon_theme() {
+  name="$1"
+  case "${XDG_CURRENT_DESKTOP:-}" in
+    *KDE*)
+      for p in /usr/lib/*/libexec/plasma-changeicons /usr/libexec/plasma-changeicons /usr/lib/libexec/plasma-changeicons; do
+        [ -x "$p" ] && { "$p" "$name" >/dev/null 2>&1; return; }
+      done
+      for k in kwriteconfig6 kwriteconfig5; do command -v $k >/dev/null 2>&1 && { $k --file kdeglobals --group Icons --key Theme "$name"; return; }; done ;;
+    *XFCE*) xfconf-query -c xsettings -p /Net/IconThemeName -s "$name" 2>/dev/null ;;
+    *Cinnamon*) gsettings set org.cinnamon.desktop.interface icon-theme "$name" 2>/dev/null ;;
+    *MATE*) gsettings set org.mate.interface icon-theme "$name" 2>/dev/null ;;
+    *LXQt*) [ -f "$HOME/.config/lxqt/lxqt.conf" ] && sed -i "s/^icon_theme=.*/icon_theme=$name/" "$HOME/.config/lxqt/lxqt.conf" ;;
+    *) gsettings set org.gnome.desktop.interface icon-theme "$name" 2>/dev/null ;;
+  esac
+}
+
+case "${1:-}" in
+  start) start ;;
+  stop) stop ;;
+  restart) start ;;
+  status)
+    if pgrep -f "conky -c $SHARE/conky/" >/dev/null; then echo "running (theme: $(current_theme))"; else echo "stopped"; fi ;;
+  theme)
+    t="${2:-}"
+    case "$t" in green|amber) ;; *) echo "usage: retroterm theme green|amber" >&2; exit 2 ;; esac
+    if grep -q "^[[:space:]]*theme[[:space:]]*=" "$CONF" 2>/dev/null; then
+      sed -i "s/^\([[:space:]]*theme[[:space:]]*=[[:space:]]*\)'[a-z]*'/\1'$t'/" "$CONF"
+    else
+      echo "retroterm: add  theme = '$t',  to $CONF" >&2
+    fi
+    # switch the icon theme only if a RetroTerm icon theme is the one in use
+    if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/retroterm/icon-theme-applied" ]; then
+      [ "$t" = amber ] && set_icon_theme RetroTerm-Amber || set_icon_theme RetroTerm-Green
+    fi
+    pgrep -f "conky -c $SHARE/conky/" >/dev/null && start
+    echo "theme: $t" ;;
+  *) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

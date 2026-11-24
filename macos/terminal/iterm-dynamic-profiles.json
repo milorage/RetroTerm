@@ -1,0 +1,624 @@
+{
+    "Profiles":  [
+                     {
+                         "Name":  "Claude (RetroTerm)",
+                         "Guid":  "retroterm-claude-green",
+                         "Tags":  [
+                                      "RetroTerm"
+                                  ],
+                         "Custom Command":  "Yes",
+                         "Command":  "/bin/zsh -lc \"claude; exec /bin/zsh -l\"",
+                         "Custom Directory":  "No",
+                         "Normal Font":  "Inconsolata 16",
+                         "Cursor Type":  2,
+                         "Blinking Cursor":  false,
+                         "Use Bold Font":  true,
+                         "Background Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  0.015686,
+                                                  "Green Component":  0.054902,
+                                                  "Blue Component":  0.023529
+                                              },
+                         "Foreground Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  0.2,
+                                                  "Green Component":  1,
+                                                  "Blue Component":  0.4
+                                              },
+                         "Bold Color":  {
+                                            "Color Space":  "sRGB",
+                                            "Red Component":  0.490196,
+                                            "Green Component":  1,
+                                            "Blue Component":  0.619608
+                                        },
+                         "Cursor Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.2,
+                                              "Green Component":  1,
+                                              "Blue Component":  0.4
+                                          },
+                         "Cursor Text Color":  {
+                                                   "Color Space":  "sRGB",
+                                                   "Red Component":  0.015686,
+                                                   "Green Component":  0.054902,
+                                                   "Blue Component":  0.023529
+                                               },
+                         "Selection Color":  {
+                                                 "Color Space":  "sRGB",
+                                                 "Red Component":  0.098039,
+                                                 "Green Component":  0.470588,
+                                                 "Blue Component":  0.184314
+                                             },
+                         "Selected Text Color":  {
+                                                     "Color Space":  "sRGB",
+                                                     "Red Component":  0.847059,
+                                                     "Green Component":  1,
+                                                     "Blue Component":  0.886275
+                                                 },
+                         "Badge Text":  "",
+                         "Columns":  120,
+                         "Rows":  36,
+                         "Ansi 0 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.015686,
+                                              "Green Component":  0.054902,
+                                              "Blue Component":  0.023529
+                                          },
+                         "Ansi 1 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.352941,
+                                              "Blue Component":  0.235294
+                                          },
+                         "Ansi 2 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.2,
+                                              "Green Component":  1,
+                                              "Blue Component":  0.4
+                                          },
+                         "Ansi 3 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.690196,
+                                              "Blue Component":  0
+                                          },
+                         "Ansi 4 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.184314,
+                                              "Green Component":  0.701961,
+                                              "Blue Component":  0.541176
+                                          },
+                         "Ansi 5 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.498039,
+                                              "Green Component":  0.839216,
+                                              "Blue Component":  0.560784
+                                          },
+                         "Ansi 6 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.360784,
+                                              "Green Component":  1,
+                                              "Blue Component":  0.690196
+                                          },
+                         "Ansi 7 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.611765,
+                                              "Green Component":  1,
+                                              "Blue Component":  0.721569
+                                          },
+                         "Ansi 8 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.164706,
+                                              "Green Component":  0.541176,
+                                              "Blue Component":  0.270588
+                                          },
+                         "Ansi 9 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.478431,
+                                              "Blue Component":  0.360784
+                                          },
+                         "Ansi 10 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.490196,
+                                               "Green Component":  1,
+                                               "Blue Component":  0.619608
+                                           },
+                         "Ansi 11 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  0.815686,
+                                               "Blue Component":  0.376471
+                                           },
+                         "Ansi 12 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.309804,
+                                               "Green Component":  0.85098,
+                                               "Blue Component":  0.658824
+                                           },
+                         "Ansi 13 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.65098,
+                                               "Green Component":  0.941176,
+                                               "Blue Component":  0.709804
+                                           },
+                         "Ansi 14 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.54902,
+                                               "Green Component":  1,
+                                               "Blue Component":  0.815686
+                                           },
+                         "Ansi 15 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.847059,
+                                               "Green Component":  1,
+                                               "Blue Component":  0.886275
+                                           }
+                     },
+                     {
+                         "Name":  "Claude (RetroTerm Amber)",
+                         "Guid":  "retroterm-claude-amber",
+                         "Tags":  [
+                                      "RetroTerm"
+                                  ],
+                         "Custom Command":  "Yes",
+                         "Command":  "/bin/zsh -lc \"claude; exec /bin/zsh -l\"",
+                         "Custom Directory":  "No",
+                         "Normal Font":  "Inconsolata 16",
+                         "Cursor Type":  2,
+                         "Blinking Cursor":  false,
+                         "Use Bold Font":  true,
+                         "Background Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  0.062745,
+                                                  "Green Component":  0.035294,
+                                                  "Blue Component":  0
+                                              },
+                         "Foreground Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  1,
+                                                  "Green Component":  0.690196,
+                                                  "Blue Component":  0
+                                              },
+                         "Bold Color":  {
+                                            "Color Space":  "sRGB",
+                                            "Red Component":  0.878431,
+                                            "Green Component":  0.92549,
+                                            "Blue Component":  0.25098
+                                        },
+                         "Cursor Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.690196,
+                                              "Blue Component":  0
+                                          },
+                         "Cursor Text Color":  {
+                                                   "Color Space":  "sRGB",
+                                                   "Red Component":  0.062745,
+                                                   "Green Component":  0.035294,
+                                                   "Blue Component":  0
+                                               },
+                         "Selection Color":  {
+                                                 "Color Space":  "sRGB",
+                                                 "Red Component":  0.54902,
+                                                 "Green Component":  0.352941,
+                                                 "Blue Component":  0
+                                             },
+                         "Selected Text Color":  {
+                                                     "Color Space":  "sRGB",
+                                                     "Red Component":  1,
+                                                     "Green Component":  0.941176,
+                                                     "Blue Component":  0.815686
+                                                 },
+                         "Badge Text":  "",
+                         "Columns":  120,
+                         "Rows":  36,
+                         "Ansi 0 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.062745,
+                                              "Green Component":  0.035294,
+                                              "Blue Component":  0
+                                          },
+                         "Ansi 1 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.27451,
+                                              "Blue Component":  0.196078
+                                          },
+                         "Ansi 2 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.784314,
+                                              "Green Component":  0.831373,
+                                              "Blue Component":  0
+                                          },
+                         "Ansi 3 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.690196,
+                                              "Blue Component":  0
+                                          },
+                         "Ansi 4 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.85098,
+                                              "Green Component":  0.541176,
+                                              "Blue Component":  0.168627
+                                          },
+                         "Ansi 5 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.878431,
+                                              "Green Component":  0.627451,
+                                              "Blue Component":  0.376471
+                                          },
+                         "Ansi 6 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.784314,
+                                              "Blue Component":  0.376471
+                                          },
+                         "Ansi 7 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.823529,
+                                              "Blue Component":  0.478431
+                                          },
+                         "Ansi 8 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.54902,
+                                              "Green Component":  0.352941,
+                                              "Blue Component":  0
+                                          },
+                         "Ansi 9 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.439216,
+                                              "Blue Component":  0.345098
+                                          },
+                         "Ansi 10 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.878431,
+                                               "Green Component":  0.92549,
+                                               "Blue Component":  0.25098
+                                           },
+                         "Ansi 11 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  0.8,
+                                               "Blue Component":  0.25098
+                                           },
+                         "Ansi 12 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.941176,
+                                               "Green Component":  0.658824,
+                                               "Blue Component":  0.313725
+                                           },
+                         "Ansi 13 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.941176,
+                                               "Green Component":  0.752941,
+                                               "Blue Component":  0.564706
+                                           },
+                         "Ansi 14 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  0.862745,
+                                               "Blue Component":  0.564706
+                                           },
+                         "Ansi 15 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  0.941176,
+                                               "Blue Component":  0.815686
+                                           }
+                     },
+                     {
+                         "Name":  "Claude (RetroTerm White)",
+                         "Guid":  "retroterm-claude-white",
+                         "Tags":  [
+                                      "RetroTerm"
+                                  ],
+                         "Custom Command":  "Yes",
+                         "Command":  "/bin/zsh -lc \"claude; exec /bin/zsh -l\"",
+                         "Custom Directory":  "No",
+                         "Normal Font":  "Inconsolata 16",
+                         "Cursor Type":  2,
+                         "Blinking Cursor":  false,
+                         "Use Bold Font":  true,
+                         "Background Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  0.031373,
+                                                  "Green Component":  0.035294,
+                                                  "Blue Component":  0.05098
+                                              },
+                         "Foreground Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  0.909804,
+                                                  "Green Component":  0.933333,
+                                                  "Blue Component":  1
+                                              },
+                         "Bold Color":  {
+                                            "Color Space":  "sRGB",
+                                            "Red Component":  1,
+                                            "Green Component":  1,
+                                            "Blue Component":  1
+                                        },
+                         "Cursor Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.909804,
+                                              "Green Component":  0.933333,
+                                              "Blue Component":  1
+                                          },
+                         "Cursor Text Color":  {
+                                                   "Color Space":  "sRGB",
+                                                   "Red Component":  0.031373,
+                                                   "Green Component":  0.035294,
+                                                   "Blue Component":  0.05098
+                                               },
+                         "Selection Color":  {
+                                                 "Color Space":  "sRGB",
+                                                 "Red Component":  0.227451,
+                                                 "Green Component":  0.254902,
+                                                 "Blue Component":  0.321569
+                                             },
+                         "Selected Text Color":  {
+                                                     "Color Space":  "sRGB",
+                                                     "Red Component":  1,
+                                                     "Green Component":  1,
+                                                     "Blue Component":  1
+                                                 },
+                         "Badge Text":  "",
+                         "Columns":  120,
+                         "Rows":  36,
+                         "Ansi 0 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.031373,
+                                              "Green Component":  0.035294,
+                                              "Blue Component":  0.05098
+                                          },
+                         "Ansi 1 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.372549,
+                                              "Blue Component":  0.27451
+                                          },
+                         "Ansi 2 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.623529,
+                                              "Green Component":  0.909804,
+                                              "Blue Component":  0.690196
+                                          },
+                         "Ansi 3 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.94902,
+                                              "Green Component":  0.85098,
+                                              "Blue Component":  0.541176
+                                          },
+                         "Ansi 4 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.560784,
+                                              "Green Component":  0.690196,
+                                              "Blue Component":  1
+                                          },
+                         "Ansi 5 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.788235,
+                                              "Green Component":  0.65098,
+                                              "Blue Component":  1
+                                          },
+                         "Ansi 6 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.560784,
+                                              "Green Component":  0.890196,
+                                              "Blue Component":  0.933333
+                                          },
+                         "Ansi 7 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.768627,
+                                              "Green Component":  0.792157,
+                                              "Blue Component":  0.847059
+                                          },
+                         "Ansi 8 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.360784,
+                                              "Green Component":  0.388235,
+                                              "Blue Component":  0.458824
+                                          },
+                         "Ansi 9 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.541176,
+                                              "Blue Component":  0.45098
+                                          },
+                         "Ansi 10 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.760784,
+                                               "Green Component":  0.960784,
+                                               "Blue Component":  0.811765
+                                           },
+                         "Ansi 11 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  0.921569,
+                                               "Blue Component":  0.690196
+                                           },
+                         "Ansi 12 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.709804,
+                                               "Green Component":  0.796078,
+                                               "Blue Component":  1
+                                           },
+                         "Ansi 13 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.870588,
+                                               "Green Component":  0.776471,
+                                               "Blue Component":  1
+                                           },
+                         "Ansi 14 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.741176,
+                                               "Green Component":  0.94902,
+                                               "Blue Component":  0.972549
+                                           },
+                         "Ansi 15 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  1,
+                                               "Blue Component":  1
+                                           }
+                     },
+                     {
+                         "Name":  "Claude (RetroTerm Cyberpunk)",
+                         "Guid":  "retroterm-claude-cyberpunk",
+                         "Tags":  [
+                                      "RetroTerm"
+                                  ],
+                         "Custom Command":  "Yes",
+                         "Command":  "/bin/zsh -lc \"claude; exec /bin/zsh -l\"",
+                         "Custom Directory":  "No",
+                         "Normal Font":  "Inconsolata 16",
+                         "Cursor Type":  2,
+                         "Blinking Cursor":  false,
+                         "Use Bold Font":  true,
+                         "Background Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  0.047059,
+                                                  "Green Component":  0.011765,
+                                                  "Blue Component":  0.086275
+                                              },
+                         "Foreground Color":  {
+                                                  "Color Space":  "sRGB",
+                                                  "Red Component":  0,
+                                                  "Green Component":  0.941176,
+                                                  "Blue Component":  1
+                                              },
+                         "Bold Color":  {
+                                            "Color Space":  "sRGB",
+                                            "Red Component":  0.501961,
+                                            "Green Component":  0.972549,
+                                            "Blue Component":  1
+                                        },
+                         "Cursor Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.901961,
+                                              "Green Component":  0,
+                                              "Blue Component":  0.627451
+                                          },
+                         "Cursor Text Color":  {
+                                                   "Color Space":  "sRGB",
+                                                   "Red Component":  0.047059,
+                                                   "Green Component":  0.011765,
+                                                   "Blue Component":  0.086275
+                                               },
+                         "Selection Color":  {
+                                                 "Color Space":  "sRGB",
+                                                 "Red Component":  0.294118,
+                                                 "Green Component":  0.062745,
+                                                 "Blue Component":  0.376471
+                                             },
+                         "Selected Text Color":  {
+                                                     "Color Space":  "sRGB",
+                                                     "Red Component":  1,
+                                                     "Green Component":  1,
+                                                     "Blue Component":  1
+                                                 },
+                         "Badge Text":  "",
+                         "Columns":  120,
+                         "Rows":  36,
+                         "Ansi 0 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.047059,
+                                              "Green Component":  0.011765,
+                                              "Blue Component":  0.086275
+                                          },
+                         "Ansi 1 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.219608,
+                                              "Blue Component":  0.392157
+                                          },
+                         "Ansi 2 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.176471,
+                                              "Green Component":  1,
+                                              "Blue Component":  0.627451
+                                          },
+                         "Ansi 3 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.882353,
+                                              "Blue Component":  0
+                                          },
+                         "Ansi 4 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.301961,
+                                              "Green Component":  0.552941,
+                                              "Blue Component":  1
+                                          },
+                         "Ansi 5 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.901961,
+                                              "Green Component":  0,
+                                              "Blue Component":  0.627451
+                                          },
+                         "Ansi 6 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0,
+                                              "Green Component":  0.941176,
+                                              "Blue Component":  1
+                                          },
+                         "Ansi 7 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.823529,
+                                              "Green Component":  0.784314,
+                                              "Blue Component":  0.92549
+                                          },
+                         "Ansi 8 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  0.368627,
+                                              "Green Component":  0.270588,
+                                              "Blue Component":  0.501961
+                                          },
+                         "Ansi 9 Color":  {
+                                              "Color Space":  "sRGB",
+                                              "Red Component":  1,
+                                              "Green Component":  0.419608,
+                                              "Blue Component":  0.556863
+                                          },
+                         "Ansi 10 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.501961,
+                                               "Green Component":  1,
+                                               "Blue Component":  0.784314
+                                           },
+                         "Ansi 11 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  0.945098,
+                                               "Blue Component":  0.439216
+                                           },
+                         "Ansi 12 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.52549,
+                                               "Green Component":  0.698039,
+                                               "Blue Component":  1
+                                           },
+                         "Ansi 13 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  0.309804,
+                                               "Blue Component":  0.823529
+                                           },
+                         "Ansi 14 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  0.501961,
+                                               "Green Component":  0.972549,
+                                               "Blue Component":  1
+                                           },
+                         "Ansi 15 Color":  {
+                                               "Color Space":  "sRGB",
+                                               "Red Component":  1,
+                                               "Green Component":  1,
+                                               "Blue Component":  1
+                                           }
+                     }
+                 ]
+}

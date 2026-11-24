@@ -1,0 +1,36 @@
+#!/bin/sh
+# Opens Claude Code in a RetroTerm-themed terminal window.
+# Uses the first terminal found: cool-retro-term (if crt = true in config.lua),
+# kitty, alacritty, konsole, gnome-terminal, xfce4-terminal, xterm.
+# Override with RETROTERM_TERMINAL=kitty (etc).
+SHARE="$HOME/.local/share/retroterm"
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/retroterm/config.lua"
+theme=$(sed -n "s/^[[:space:]]*theme[[:space:]]*=[[:space:]]*'\([a-z]*\)'.*/\1/p" "$CONF" 2>/dev/null | head -n1)
+[ "$theme" = amber ] || theme=green
+Cap=$( [ "$theme" = amber ] && echo Amber || echo Green )
+crt=$(sed -n "s/^[[:space:]]*crt[[:space:]]*=[[:space:]]*\(true\|false\).*/\1/p" "$CONF" 2>/dev/null | head -n1)
+crtprofile=$(sed -n "s/^[[:space:]]*crtProfile[[:space:]]*=[[:space:]]*'\([^']*\)'.*/\1/p" "$CONF" 2>/dev/null | head -n1)
+
+RUN='cd "$HOME"; if command -v claude >/dev/null 2>&1; then claude; else echo; echo "  claude was not found on PATH."; echo "  Install Claude Code: https://docs.claude.com/en/docs/claude-code/setup"; echo; fi; exec "${SHELL:-/bin/sh}" -l'
+
+. "$SHARE/terminal/gnome-terminal-$theme.sh" 2>/dev/null
+
+have() { command -v "$1" >/dev/null 2>&1; }
+pick="${RETROTERM_TERMINAL:-}"
+if [ -z "$pick" ]; then
+  if [ "$crt" = true ] && have cool-retro-term; then pick=cool-retro-term
+  else for t in kitty alacritty konsole gnome-terminal xfce4-terminal xterm; do have $t && { pick=$t; break; }; done
+  fi
+fi
+
+case "$pick" in
+  cool-retro-term) exec cool-retro-term --profile "${crtprofile:-RetroTerm $Cap}" -e sh -lc "$RUN" ;;
+  kitty)          exec kitty --config "$SHARE/terminal/kitty-$theme.conf" --title CLAUDE.EXE sh -lc "$RUN" ;;
+  alacritty)      exec alacritty --config-file "$SHARE/terminal/alacritty-$theme.toml" --title CLAUDE.EXE -e sh -lc "$RUN" ;;
+  konsole)        exec konsole --profile "RetroTerm$Cap" -e sh -lc "$RUN" ;;
+  gnome-terminal) exec gnome-terminal --window-with-profile="RetroTerm $Cap" --title=CLAUDE.EXE -- sh -lc "$RUN" ;;
+  xfce4-terminal) exec xfce4-terminal --title=CLAUDE.EXE --color-bg="$RT_BG" --color-text="$RT_FG" --font="Inconsolata 12" -x sh -lc "$RUN" ;;
+  xterm)          exec xterm -T CLAUDE.EXE -fa Inconsolata -fs 12 -bg "$RT_BG" -fg "$RT_FG" -cr "$RT_CURSOR" -e sh -lc "$RUN" ;;
+  *) notify-send "RetroTerm" "No supported terminal found (kitty, alacritty, konsole, gnome-terminal, xfce4-terminal, xterm)" 2>/dev/null
+     echo "retroterm-claude: no supported terminal found" >&2; exit 1 ;;
+esac

@@ -1,0 +1,42 @@
+# RetroTerm Cyberpunk for Alacritty
+[font]
+size = 12.0
+normal = { family = "Inconsolata" }
+
+[window]
+padding = { x = 14, y = 14 }
+
+[cursor]
+style = { shape = "Block", blinking = "Never" }
+
+[colors.primary]
+background = "#0C0316"
+foreground = "#00F0FF"
+
+[colors.cursor]
+cursor = "#E600A0"
+text = "#0C0316"
+
+[colors.selection]
+background = "#4B1060"
+text = "#FFFFFF"
+
+[colors.normal]
+black = "#0C0316"
+red = "#FF3864"
+green = "#2DFFA0"
+yellow = "#FFE100"
+blue = "#4D8DFF"
+magenta = "#E600A0"
+cyan = "#00F0FF"
+white = "#D2C8EC"
+
+[colors.bright]
+black = "#5E4580"
+red = "#FF6B8E"
+green = "#80FFC8"
+yellow = "#FFF170"
+blue = "#86B2FF"
+magenta = "#FF4FD2"
+cyan = "#80F8FF"
+white = "#FFFFFF"

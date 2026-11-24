@@ -1,0 +1,23 @@
+{
+    "name":  "RetroTerm Green",
+    "background":  "#040E06",
+    "foreground":  "#33FF66",
+    "cursorColor":  "#33FF66",
+    "selectionBackground":  "#19782F",
+    "black":  "#040E06",
+    "brightBlack":  "#2A8A45",
+    "red":  "#FF5A3C",
+    "brightRed":  "#FF7A5C",
+    "green":  "#33FF66",
+    "brightGreen":  "#7DFF9E",
+    "yellow":  "#FFB000",
+    "brightYellow":  "#FFD060",
+    "blue":  "#2FB38A",
+    "brightBlue":  "#4FD9A8",
+    "purple":  "#7FD68F",
+    "brightPurple":  "#A6F0B5",
+    "cyan":  "#5CFFB0",
+    "brightCyan":  "#8CFFD0",
+    "white":  "#9CFFB8",
+    "brightWhite":  "#D8FFE2"
+}

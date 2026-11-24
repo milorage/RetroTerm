@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"What the widget pages may do: talk to the RetroTerm backend, listen for theme changes, and be dragged.","local":true,"windows":["sysmon","weather","news"],"permissions":["core:default","core:window:allow-start-dragging"]}}

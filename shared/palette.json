@@ -1,0 +1,37 @@
+{
+  "$comment": "RetroTerm colors. 'ui' = widget colors (Rainmeter/Ubersicht/Conky); 'terminal' = Claude terminal schemes (same as the Windows Terminal schemes).",
+  "green": {
+    "ui": { "fg": "#33FF66", "dim": "#197832", "bg": "#040E06", "warn": "#FF5A3C" },
+    "terminal": {
+      "background": "#040E06", "foreground": "#33FF66", "cursor": "#33FF66", "selection": "#19782F",
+      "ansi": ["#040E06", "#FF5A3C", "#33FF66", "#FFB000", "#2FB38A", "#7FD68F", "#5CFFB0", "#9CFFB8",
+               "#2A8A45", "#FF7A5C", "#7DFF9E", "#FFD060", "#4FD9A8", "#A6F0B5", "#8CFFD0", "#D8FFE2"]
+    }
+  },
+  "amber": {
+    "ui": { "fg": "#FFB000", "dim": "#8C5A00", "bg": "#100900", "warn": "#FF4632" },
+    "terminal": {
+      "background": "#100900", "foreground": "#FFB000", "cursor": "#FFB000", "selection": "#8C5A00",
+      "ansi": ["#100900", "#FF4632", "#C8D400", "#FFB000", "#D98A2B", "#E0A060", "#FFC860", "#FFD27A",
+               "#8C5A00", "#FF7058", "#E0EC40", "#FFCC40", "#F0A850", "#F0C090", "#FFDC90", "#FFF0D0"]
+    }
+  },
+  "white": {
+    "$comment": "IBM white phosphor (P4): slightly cool white, grey secondary text, soft pastel ANSI colors.",
+    "ui": { "fg": "#E8EEFF", "dim": "#767E91", "bg": "#08090D", "warn": "#FF5F46" },
+    "terminal": {
+      "background": "#08090D", "foreground": "#E8EEFF", "cursor": "#E8EEFF", "selection": "#3A4152", "bold": "#FFFFFF",
+      "ansi": ["#08090D", "#FF5F46", "#9FE8B0", "#F2D98A", "#8FB0FF", "#C9A6FF", "#8FE3EE", "#C4CAD8",
+               "#5C6375", "#FF8A73", "#C2F5CF", "#FFEBB0", "#B5CBFF", "#DEC6FF", "#BDF2F8", "#FFFFFF"]
+    }
+  },
+  "cyberpunk": {
+    "$comment": "Cyan main text, magenta secondary, deep purple background, yellow alerts (red would clash with magenta).",
+    "ui": { "fg": "#00F0FF", "dim": "#E600A0", "bg": "#0C0316", "warn": "#FFE100" },
+    "terminal": {
+      "background": "#0C0316", "foreground": "#00F0FF", "cursor": "#E600A0", "selection": "#4B1060", "bold": "#80F8FF",
+      "ansi": ["#0C0316", "#FF3864", "#2DFFA0", "#FFE100", "#4D8DFF", "#E600A0", "#00F0FF", "#D2C8EC",
+               "#5E4580", "#FF6B8E", "#80FFC8", "#FFF170", "#86B2FF", "#FF4FD2", "#80F8FF", "#FFFFFF"]
+    }
+  }
+}

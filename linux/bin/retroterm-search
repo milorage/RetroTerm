@@ -1,0 +1,17 @@
+#!/bin/sh
+# Asks for a news search term and prints it (used by the RetroTerm news widget).
+# Exits non-zero on cancel. Uses whichever dialog tool is installed.
+cur="${1:-}"
+title="RetroTerm News"
+if command -v zenity >/dev/null 2>&1; then
+  exec zenity --entry --title="$title" --text="SEARCH>" --entry-text="$cur" 2>/dev/null
+elif command -v kdialog >/dev/null 2>&1; then
+  exec kdialog --title "$title" --inputbox "SEARCH>" "$cur"
+elif command -v yad >/dev/null 2>&1; then
+  exec yad --entry --title="$title" --text="SEARCH>" --entry-text="$cur"
+elif command -v Xdialog >/dev/null 2>&1; then
+  exec Xdialog --stdout --title "$title" --inputbox "SEARCH>" 8 40 "$cur"
+else
+  echo "retroterm-search: install zenity or kdialog" >&2
+  exit 1
+fi

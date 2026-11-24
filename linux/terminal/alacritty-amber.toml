@@ -1,0 +1,42 @@
+# RetroTerm Amber for Alacritty
+[font]
+size = 12.0
+normal = { family = "Inconsolata" }
+
+[window]
+padding = { x = 14, y = 14 }
+
+[cursor]
+style = { shape = "Block", blinking = "Never" }
+
+[colors.primary]
+background = "#100900"
+foreground = "#FFB000"
+
+[colors.cursor]
+cursor = "#FFB000"
+text = "#100900"
+
+[colors.selection]
+background = "#8C5A00"
+text = "#FFF0D0"
+
+[colors.normal]
+black = "#100900"
+red = "#FF4632"
+green = "#C8D400"
+yellow = "#FFB000"
+blue = "#D98A2B"
+magenta = "#E0A060"
+cyan = "#FFC860"
+white = "#FFD27A"
+
+[colors.bright]
+black = "#8C5A00"
+red = "#FF7058"
+green = "#E0EC40"
+yellow = "#FFCC40"
+blue = "#F0A850"
+magenta = "#F0C090"
+cyan = "#FFDC90"
+white = "#FFF0D0"

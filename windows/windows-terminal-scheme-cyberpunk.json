@@ -1,0 +1,23 @@
+{
+    "name":  "RetroTerm Cyberpunk",
+    "background":  "#0C0316",
+    "foreground":  "#00F0FF",
+    "cursorColor":  "#E600A0",
+    "selectionBackground":  "#4B1060",
+    "black":  "#0C0316",
+    "brightBlack":  "#5E4580",
+    "red":  "#FF3864",
+    "brightRed":  "#FF6B8E",
+    "green":  "#2DFFA0",
+    "brightGreen":  "#80FFC8",
+    "yellow":  "#FFE100",
+    "brightYellow":  "#FFF170",
+    "blue":  "#4D8DFF",
+    "brightBlue":  "#86B2FF",
+    "purple":  "#E600A0",
+    "brightPurple":  "#FF4FD2",
+    "cyan":  "#00F0FF",
+    "brightCyan":  "#80F8FF",
+    "white":  "#D2C8EC",
+    "brightWhite":  "#FFFFFF"
+}
