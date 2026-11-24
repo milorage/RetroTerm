@@ -11,7 +11,7 @@
 param(
   [string[]]$Targets = @('windows','macos','linux','data'),
   [string]$Root = (Split-Path $PSScriptRoot -Parent),
-  [string]$RainmeterResources = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'Rainmeter\Skins\RetroTerm\@Resources')
+  [string]$RainmeterResources = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Rainmeter\Skins\RetroTerm\@Resources')
 )
 $ErrorActionPreference = 'Stop'
 $Targets = @($Targets | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ })
