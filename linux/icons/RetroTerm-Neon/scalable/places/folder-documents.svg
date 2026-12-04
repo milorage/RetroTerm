@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.084"/></filter></defs>
+  <rect x="1.333" y="1.333" width="253.333" height="253.333" rx="56.32" fill="#170A2B" stroke="#2C1748" stroke-width="2.667"/>
+  <g transform="translate(48.64 48.64) scale(6.613)" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <g filter="url(#glow)" opacity="0.85" stroke-width="2.819"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" stroke="#00F0FF"/><path d="M8.5 12.25h7M8.5 15.5h4" stroke="#FF2BD6"/><circle cx="15.25" cy="15.5" r="0.9" fill="#B8FF2C" stroke="none"/></g>
+    <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" stroke="#00F0FF"/><path d="M8.5 12.25h7M8.5 15.5h4" stroke="#FF2BD6"/><circle cx="15.25" cy="15.5" r="0.9" fill="#B8FF2C" stroke="none"/>
+  </g>
+</svg>

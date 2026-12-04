@@ -4,19 +4,29 @@
 #   powershell -ExecutionPolicy Bypass -File build-icons.ps1 -Targets windows
 #
 # Targets:
-#   windows  Rainmeter weather PNGs + .ico pack (green/amber) + preview sheets
-#   macos    .icns files (green/amber)
-#   linux    freedesktop icon themes RetroTerm-Green / RetroTerm-Amber (PNG + SVG)
+#   windows  Rainmeter weather PNGs + .ico pack (green/amber/neon) + preview sheets
+#   macos    .icns files (green/amber/neon)
+#   linux    freedesktop icon themes RetroTerm-Green / -Amber / -Neon (PNG + SVG)
+#
+# The neon set is line art from shared/neon-icons.json (tools/neon-lib.ps1).
+# -NeonNoTiles drops its dark background tile, -NeonNoGlow its glow.
 #   data     grid data for the macOS (grids.js) and Linux (grids.lua) widgets
 param(
   [string[]]$Targets = @('windows','macos','linux','data'),
   [string]$Root = (Split-Path $PSScriptRoot -Parent),
-  [string]$RainmeterResources = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Rainmeter\Skins\RetroTerm\@Resources')
+  [string]$RainmeterResources = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Rainmeter\Skins\RetroTerm\@Resources'),
+  [switch]$NeonNoTiles,
+  [switch]$NeonNoGlow
 )
 $ErrorActionPreference = 'Stop'
 $Targets = @($Targets | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLower() } | Where-Object { $_ })
 . (Join-Path $PSScriptRoot 'icon-lib.ps1')
 $G = Read-Grids (Join-Path $Root 'shared\icon-grids.json')
+. (Join-Path $PSScriptRoot 'neon-lib.ps1')
+$Neon = Read-Neon (Join-Path $Root 'shared\neon-icons.json')
+$NeonTiles = -not $NeonNoTiles; $NeonGlow = -not $NeonNoGlow
+$missing = @($G.apps.Keys | Where-Object { -not $Neon.Icons.Contains($_) })
+if ($missing) { throw "neon-icons.json is missing: $($missing -join ', ')" }
 $utf8 = New-Object Text.UTF8Encoding($false)
 
 # Linux icon-theme names -> our grid. Only what was themed on Windows:
@@ -68,7 +78,26 @@ if ($Targets -contains 'windows') {
     }
     $sheet.Save((Join-Path $icoRoot "preview-$tn.png")); $sg.Dispose(); $sheet.Dispose()
   }
-  "windows: $($G.weather.Count) weather icons, $($G.apps.Count) x 2 .ico"
+  # Neon set
+  $dir = Join-Path $icoRoot 'neon'; New-Item -ItemType Directory -Force $dir | Out-Null
+  foreach ($k in $G.apps.Keys) {
+    $bmps = foreach ($s in 256,128,64,48,32,24,16) { Render-NeonIcon $Neon $k $s $NeonTiles $NeonGlow }
+    Save-Ico $bmps (Join-Path $dir "$k.ico"); $bmps | ForEach-Object { $_.Dispose() }
+  }
+  $names = @($G.apps.Keys); $cols = 7; $rows = [math]::Ceiling($names.Count / $cols)
+  $sheet = New-Object System.Drawing.Bitmap ($cols * 170 + 20), ($rows * 200 + 20)
+  $sg = [System.Drawing.Graphics]::FromImage($sheet); $sg.Clear([System.Drawing.Color]::FromArgb(12, 3, 22))
+  $font = New-Object System.Drawing.Font 'Consolas', 9
+  $tb = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(183, 168, 212))
+  for ($n = 0; $n -lt $names.Count; $n++) {
+    $cx = 20 + ($n % $cols) * 170; $cy = 20 + [math]::Floor($n / $cols) * 200
+    $big = Render-NeonIcon $Neon $names[$n] 128 $NeonTiles $NeonGlow; $sg.DrawImage($big, $cx, $cy); $big.Dispose()
+    $x = $cx + 136
+    $y = $cy + 16; foreach ($s in 24,16) { $sm = Render-NeonIcon $Neon $names[$n] $s $NeonTiles $NeonGlow; $sg.DrawImage($sm, $x, $y); $sm.Dispose(); $y += $s + 16 }
+    $sg.DrawString($names[$n], $font, $tb, $cx, $cy + 150)
+  }
+  $sheet.Save((Join-Path $icoRoot 'preview-neon.png')); $sg.Dispose(); $sheet.Dispose()
+  "windows: $($G.weather.Count) weather icons, $($G.apps.Count) x 3 .ico"
 }
 
 if ($Targets -contains 'macos') {
@@ -76,12 +105,19 @@ if ($Targets -contains 'macos') {
     $dir = Join-Path $Root "macos\icons\$tn"; New-Item -ItemType Directory -Force $dir | Out-Null
     foreach ($k in $G.apps.Keys) { Save-Icns $G.apps[$k] $THEMES[$tn] (Join-Path $dir "$k.icns") }
   }
-  "macos: $($G.apps.Count) x 2 .icns"
+  $dir = Join-Path $Root "macos\icons\neon"; New-Item -ItemType Directory -Force $dir | Out-Null
+  foreach ($k in $G.apps.Keys) {
+    $pngs = @{}
+    foreach ($s in $ICNS_TYPES.Values) { if (-not $pngs.ContainsKey($s)) { $b = Render-NeonIcon $Neon $k $s $NeonTiles $NeonGlow; $pngs[$s] = Get-PngBytes $b; $b.Dispose() } }
+    Save-IcnsPngs $pngs (Join-Path $dir "$k.icns")
+  }
+  "macos: $($G.apps.Count) x 3 .icns"
 }
 
 if ($Targets -contains 'linux') {
-  foreach ($tn in $THEMES.Keys) {
-    $th = $THEMES[$tn]; $themeName = "RetroTerm-$($th.Name)"
+  foreach ($tn in @($THEMES.Keys) + 'neon') {
+    $isNeon = $tn -eq 'neon'
+    $th = if ($isNeon) { @{ Name = 'Neon' } } else { $THEMES[$tn] }; $themeName = "RetroTerm-$($th.Name)"
     $base = Join-Path $Root "linux\icons\$themeName"
     if (Test-Path $base) { Remove-Item $base -Recurse -Force }
     $dirs = @()
@@ -92,8 +128,13 @@ if ($Targets -contains 'linux') {
       foreach ($name in $LINUX_MAP[$ctx].Keys) {
         $src = $LINUX_MAP[$ctx][$name]
         if (-not $rendered.ContainsKey($src)) {
-          $tmpSvg = Join-Path $sv "$src.svg.tmp"; Save-Svg $G.apps[$src] $th $tmpSvg
-          $pngs = @{}; foreach ($s in $PNG_SIZES) { $b = Render-Icon $G.apps[$src] $s $th; $pngs[$s] = Get-PngBytes $b; $b.Dispose() }
+          $tmpSvg = Join-Path $sv "$src.svg.tmp"
+          if ($isNeon) { Save-NeonSvg $Neon $src $tmpSvg $NeonTiles $NeonGlow } else { Save-Svg $G.apps[$src] $th $tmpSvg }
+          $pngs = @{}
+          foreach ($s in $PNG_SIZES) {
+            $b = if ($isNeon) { Render-NeonIcon $Neon $src $s $NeonTiles $NeonGlow } else { Render-Icon $G.apps[$src] $s $th }
+            $pngs[$s] = Get-PngBytes $b; $b.Dispose()
+          }
           $rendered[$src] = @{ Svg = [IO.File]::ReadAllText($tmpSvg); Png = $pngs }; Remove-Item $tmpSvg
         }
         [IO.File]::WriteAllText((Join-Path $sv "$name.svg"), $rendered[$src].Svg, $utf8)
@@ -104,7 +145,8 @@ if ($Targets -contains 'linux') {
     $idx = New-Object Text.StringBuilder
     [void]$idx.AppendLine('[Icon Theme]')
     [void]$idx.AppendLine("Name=RetroTerm $($th.Name)")
-    [void]$idx.AppendLine("Comment=Dot-matrix phosphor icons for user folders and terminals ($($th.Name.ToLower()))")
+    if ($isNeon) { [void]$idx.AppendLine('Comment=Neon line icons (lime/cyan/magenta) for user folders and terminals') }
+    else { [void]$idx.AppendLine("Comment=Dot-matrix phosphor icons for user folders and terminals ($($th.Name.ToLower()))") }
     [void]$idx.AppendLine('Inherits=@INHERITS@')
     [void]$idx.AppendLine('Directories=' + ($dirs -join ','))
     [void]$idx.AppendLine('')
@@ -116,7 +158,7 @@ if ($Targets -contains 'linux') {
     }
     [IO.File]::WriteAllText((Join-Path $base 'index.theme.in'), $idx.ToString().Replace("`r`n", "`n"), $utf8)
   }
-  "linux: icon themes RetroTerm-Green / RetroTerm-Amber"
+  "linux: icon themes RetroTerm-Green / RetroTerm-Amber / RetroTerm-Neon"
 }
 
 if ($Targets -contains 'data') {

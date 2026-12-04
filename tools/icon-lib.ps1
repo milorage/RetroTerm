@@ -124,12 +124,15 @@ function Save-Ico($bitmaps, [string]$path) {
 $script:ICNS_TYPES = [ordered]@{ icp4 = 16; icp5 = 32; icp6 = 64; ic07 = 128; ic08 = 256; ic09 = 512; ic10 = 1024; ic11 = 32; ic12 = 64; ic13 = 256; ic14 = 512 }
 function Write-BE32($bw, [uint32]$v) { $b = [BitConverter]::GetBytes($v); [Array]::Reverse($b); $bw.Write($b) }
 function Save-Icns($grid, $th, [string]$path) {
-  $cache = @{}
-  $entries = foreach ($t in $script:ICNS_TYPES.Keys) {
-    $s = $script:ICNS_TYPES[$t]
-    if (-not $cache.ContainsKey($s)) { $bmp = Render-Icon $grid $s $th; $cache[$s] = Get-PngBytes $bmp; $bmp.Dispose() }
-    [pscustomobject]@{ Type = $t; Data = $cache[$s] }
+  $pngs = @{}
+  foreach ($s in $script:ICNS_TYPES.Values) {
+    if (-not $pngs.ContainsKey($s)) { $bmp = Render-Icon $grid $s $th; $pngs[$s] = Get-PngBytes $bmp; $bmp.Dispose() }
   }
+  Save-IcnsPngs $pngs $path
+}
+# $pngs: PNG bytes keyed by pixel size (every size in ICNS_TYPES)
+function Save-IcnsPngs([hashtable]$pngs, [string]$path) {
+  $entries = foreach ($t in $script:ICNS_TYPES.Keys) { [pscustomobject]@{ Type = $t; Data = $pngs[$script:ICNS_TYPES[$t]] } }
   $total = 8; foreach ($e in $entries) { $total += 8 + $e.Data.Length }
   $fs = [IO.File]::Create($path); $bw = New-Object IO.BinaryWriter $fs
   $bw.Write([Text.Encoding]::ASCII.GetBytes('icns')); Write-BE32 $bw $total

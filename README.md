@@ -10,7 +10,8 @@ Green/amber phosphor-terminal desktop for **Windows, macOS and Linux**:
   them over 7 days ("OUTAGES 7D: n"); the counter turns the warning color at 3 or more.
 - **Claude Terminal**: Claude Code in a green or amber phosphor terminal.
 - **Icons**: dot-matrix icons for Documents, Downloads, Pictures, Music and Videos, plus the
-  Claude Terminal and SomaFM launchers.
+  Claude Terminal and SomaFM launchers. A second set, **Neon**, has contemporary line icons in lime,
+  cyan and magenta (same 23 names; .ico, .icns and a Linux theme *RetroTerm-Neon*).
 
 | | Windows | macOS | Linux |
 |---|---|---|---|
@@ -51,15 +52,16 @@ Windows uses **Consolas**. macOS and Linux use Consolas if you have it, otherwis
 Small width differences are possible.
 
 ## Changing the art or colors
-Everything is generated from two files, so all platforms stay identical:
+Everything is generated from three files, so all platforms stay identical:
 
 - `shared/icon-grids.json`: every pixel icon (16×16; `#` bright, `+` dim)
+- `shared/neon-icons.json`: the Neon line icons (24-unit grid, SVG shapes plus colors)
 - `shared/palette.json`: widget and terminal colors
 
 Rebuild on Windows (PowerShell):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\build-icons.ps1            # .ico, .icns, Linux icon themes, widget grids
+powershell -ExecutionPolicy Bypass -File tools\build-icons.ps1            # .ico, .icns, Linux icon themes, widget grids (-NeonNoGlow, -NeonNoTiles)
 powershell -ExecutionPolicy Bypass -File tools\build-terminal-themes.ps1  # all terminal schemes
 powershell -ExecutionPolicy Bypass -File tools\build-rainmeter-variants.ps1  # Rainmeter *-Amber/-White/-Cyberpunk.ini
 powershell -ExecutionPolicy Bypass -File tools\build-vlc-skins.ps1        # players\vlc\RetroTerm-*.vlt (VLC skins, Windows/Linux)
@@ -76,8 +78,8 @@ sorted file list, so new files can shift which one loads.
 ## Layout
 
 ```
-shared/        icon-grids.json, palette.json   (source of truth)
-tools/         build-icons.ps1, build-terminal-themes.ps1, icon-lib.ps1
+shared/        icon-grids.json, neon-icons.json, palette.json   (source of truth)
+tools/         build-icons.ps1, build-terminal-themes.ps1, icon-lib.ps1, neon-lib.ps1
 windows/       Windows Terminal scheme copies (the skins live in Documents\Rainmeter\Skins\RetroTerm)
 macos/         install.sh, uninstall.sh, retroterm.widget/ (Übersicht), icons/*.icns, terminal/
 linux/         install.sh, uninstall.sh, conky/, lua/, bin/, icons/ (icon themes), terminal/
