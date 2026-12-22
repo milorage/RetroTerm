@@ -2,24 +2,25 @@
 # RetroTerm for macOS - installer (per-user; Homebrew is used if present).
 #
 #   ./install.sh                     install everything (green)
-#   ./install.sh --theme amber       amber instead
+#   ./install.sh --theme amber       amber, white or cyberpunk instead
 #   ./install.sh --no-folder-icons   leave Documents/Downloads/... icons alone
 #
-# Re-running is safe: it upgrades in place and keeps your lib/config.js settings.
+# Re-running is safe: it upgrades in place and keeps your lib/config.js settings
+# (including the theme, unless you pass --theme).
 set -u
 cd "$(dirname "$0")" || exit 1
 SRC="$(pwd)"
-THEME=green; FOLDERS=1
+THEME=""; FOLDERS=1
 while [ $# -gt 0 ]; do
   case "$1" in
-    --theme) THEME="${2:-green}"; shift ;;
+    --theme) THEME="${2:-}"; shift ;;
     --no-folder-icons) FOLDERS=0 ;;
     -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
   shift
 done
-case "$THEME" in green|amber) ;; *) echo "--theme must be green or amber" >&2; exit 2 ;; esac
+case "$THEME" in ""|green|amber|white|cyberpunk) ;; *) echo "--theme must be green, amber, white or cyberpunk" >&2; exit 2 ;; esac
 
 say() { printf '\033[1;32m>>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
@@ -27,7 +28,6 @@ have() { command -v "$1" >/dev/null 2>&1; }
 WIDGETS="$HOME/Library/Application Support/Übersicht/widgets"
 SUPPORT="$HOME/Library/Application Support/RetroTerm"
 APPS="$HOME/Applications"
-ICNS="$SRC/icons/$THEME"
 
 seticon() { # seticon <icns|""> <path>   ("" removes the custom icon)
   osascript -l JavaScript - "$1" "$2" <<'JXA' >/dev/null
@@ -52,7 +52,13 @@ if [ -f "$WIDGETS/retroterm.widget/lib/config.js" ]; then KEEP="$(mktemp)"; cp "
 rm -rf "$WIDGETS/retroterm.widget"
 cp -R "$SRC/retroterm.widget" "$WIDGETS/"
 [ -n "$KEEP" ] && { cp "$KEEP" "$WIDGETS/retroterm.widget/lib/config.js"; rm -f "$KEEP"; }
-sed -i '' "s/theme: \"[a-z]*\"/theme: \"$THEME\"/" "$WIDGETS/retroterm.widget/lib/config.js"
+CFG="$WIDGETS/retroterm.widget/lib/config.js"
+if [ -n "$THEME" ]; then sed -i '' "s/theme: \"[a-z]*\"/theme: \"$THEME\"/" "$CFG"
+else THEME="$(sed -n 's/^ *theme: "\([a-z]*\)".*/\1/p' "$CFG" | head -1)"; fi
+case "$THEME" in green|amber|white|cyberpunk) ;; *) THEME=green ;; esac
+say "Theme: $THEME"
+# icons: the theme's own set if there is one, else the neon line icons
+ICNS="$SRC/icons/$THEME"; [ -d "$ICNS" ] || ICNS="$SRC/icons/neon"
 chmod +x "$WIDGETS/retroterm.widget/lib/sysmon.sh"
 
 # ------------------------------------------------------------------ font
@@ -82,7 +88,10 @@ mkdir -p "$SUPPORT/terminal" "$HOME/Library/Application Support/iTerm2/DynamicPr
 cp "$SRC/terminal/"* "$SUPPORT/terminal/"
 cp "$SRC/terminal/iterm-dynamic-profiles.json" "$HOME/Library/Application Support/iTerm2/DynamicProfiles/RetroTerm.json"
 
-PROFILE=$([ "$THEME" = amber ] && echo "Claude (RetroTerm Amber)" || echo "Claude (RetroTerm)")
+case "$THEME" in
+  amber) PROFILE="Claude (RetroTerm Amber)" ;; white) PROFILE="Claude (RetroTerm White)" ;;
+  cyberpunk) PROFILE="Claude (RetroTerm Cyberpunk)" ;; *) PROFILE="Claude (RetroTerm)" ;;
+esac
 IFS='|' read -r TBG TFG < "$SRC/terminal/terminal-app-$THEME.txt"
 cat > "$SUPPORT/claude-terminal.applescript" <<EOF
 -- Claude Terminal (RetroTerm): iTerm2 with the RetroTerm profile, else Terminal.app recolored.

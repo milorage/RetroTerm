@@ -2,14 +2,15 @@
 // After editing, Übersicht reloads the widgets automatically.
 
 export const CONFIG = {
-  theme: "green", // "green" or "amber"
+  theme: "green", // "green", "amber", "white" or "cyberpunk"
 
   // Consolas matches Windows exactly if you have it (it ships with Microsoft Office);
   // otherwise Inconsolata (installed by install.sh), then Menlo.
   font: "Consolas, Inconsolata, Menlo, monospace",
   fontSize: 15,
 
-  // Screen position of each panel (pixels from the top/right edge of the screen)
+  // Starting position of each panel (pixels from the top/right edge of the screen).
+  // Drag a panel by its title bar to move it; double-click the title bar to put it back here.
   position: {
     weather: { top: 40, right: 20 },
     sysmon: { top: 390, right: 20 }, // below weather; grows downward as drives are plugged in

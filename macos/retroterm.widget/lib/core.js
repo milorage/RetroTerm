@@ -5,6 +5,8 @@ import { CONFIG } from "./config.js";
 export const THEMES = {
   green: { fg: [51, 255, 102], dim: [25, 120, 50], bg: [4, 14, 6], warn: [255, 90, 60] },
   amber: { fg: [255, 176, 0], dim: [140, 90, 0], bg: [16, 9, 0], warn: [255, 70, 50] },
+  white: { fg: [232, 238, 255], dim: [118, 126, 145], bg: [8, 9, 13], warn: [255, 95, 70] },
+  cyberpunk: { fg: [0, 240, 255], dim: [230, 0, 160], bg: [12, 3, 22], warn: [255, 225, 0] },
 };
 export const T = THEMES[CONFIG.theme] || THEMES.green;
 export const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;

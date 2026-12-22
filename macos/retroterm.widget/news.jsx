@@ -3,7 +3,7 @@
 import { run } from "uebersicht";
 import { CONFIG } from "./lib/config.js";
 import { T, rgba, parseFeeds, filterNews, metaLine, webSearchUrl, shellQuote, outageHistory, OUTAGE_DAYS, OUTAGE_ALERT } from "./lib/core.js";
-import { S, Keyframes, Scanlines, Header, Rule } from "./lib/ui.jsx";
+import { S, Keyframes, Scanlines, Header, Rule, placement } from "./lib/ui.jsx";
 
 const W = 480;
 const POLL = CONFIG.news.pollMinutes * 60000;
@@ -13,10 +13,7 @@ const cache = { all: [], next: 0, outages: {} };
 try { cache.outages = JSON.parse(localStorage.getItem("rt.outages") || "{}") || {}; } catch (e) {}
 
 export const refreshFrequency = 1000;
-export const className = `
-  top: ${CONFIG.position.news.top}px;
-  right: ${CONFIG.position.news.right}px;
-`;
+export const className = placement("news");
 
 const fetchFeed = (f) =>
   run(`curl -sL -m 20 -A ${shellQuote(UA)} ${shellQuote(f.url)}`)
@@ -88,7 +85,7 @@ export const render = ({ all, query, outages }, dispatch) => {
     <div style={S.panel(W)} onMouseUp={refresh}>
       <Keyframes />
       <style>{`.rt-title:hover { text-decoration: underline; }`}</style>
-      <Header prompt="C:\> NEWSFEED.EXE /SEC /BREACH" />
+      <Header drag="news" prompt="C:\> NEWSFEED.EXE /SEC /BREACH" />
       <Rule />
 
       {/* search bar */}

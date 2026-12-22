@@ -44,8 +44,73 @@ export const Scanlines = () => (
   />
 );
 
-export const Header = ({ prompt }) => (
-  <div style={S.row}>
+// ---------- moveable panels ----------
+// A dragged panel's {top, right} is kept in localStorage, so it stays put across reloads and restarts.
+const POS_KEY = "rt.pos.";
+const savedPos = (name) => {
+  try {
+    const p = JSON.parse(localStorage.getItem(POS_KEY + name) || "null");
+    if (p && Number.isFinite(p.top) && Number.isFinite(p.right)) return p;
+  } catch (e) {}
+  return CONFIG.position[name];
+};
+
+// For a widget's className: its saved position, else the one in config.js
+export const placement = (name) => {
+  const p = savedPos(name);
+  return `top: ${p.top}px; right: ${p.right}px;`;
+};
+
+// Übersicht puts each widget in an absolutely positioned div.widget; that is what we move.
+const widgetEl = (node) => {
+  while (node && !(node.classList && node.classList.contains("widget"))) node = node.parentElement;
+  return node;
+};
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const SNAP = 5;
+
+const startDrag = (name) => (e) => {
+  if (e.button !== 0) return;
+  const el = widgetEl(e.currentTarget);
+  if (!el) return;
+  e.preventDefault();
+  const r = el.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY;
+  const W = window.innerWidth, H = window.innerHeight;
+  let pos = null;
+  const move = (ev) => {
+    // keep at least 60px of the panel (and its title bar) on screen
+    const top = clamp(Math.round((r.top + ev.clientY - y0) / SNAP) * SNAP, 0, H - 30);
+    const right = clamp(Math.round((W - r.right - (ev.clientX - x0)) / SNAP) * SNAP, 60 - r.width, W - 60);
+    el.style.top = top + "px";
+    el.style.right = right + "px";
+    pos = { top, right };
+  };
+  const up = () => {
+    window.removeEventListener("mousemove", move);
+    window.removeEventListener("mouseup", up);
+    document.body.style.cursor = "";
+    if (pos) try { localStorage.setItem(POS_KEY + name, JSON.stringify(pos)); } catch (err) {}
+  };
+  document.body.style.cursor = "grabbing";
+  window.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", up);
+};
+
+const resetPos = (name) => (e) => {
+  const el = widgetEl(e.currentTarget);
+  try { localStorage.removeItem(POS_KEY + name); } catch (err) {}
+  const p = CONFIG.position[name];
+  if (el && p) { el.style.top = p.top + "px"; el.style.right = p.right + "px"; }
+};
+
+// Title bar; with `drag` set to the panel's name (a key of CONFIG.position) it is also the drag handle.
+export const Header = ({ prompt, drag }) => (
+  <div
+    style={drag ? { ...S.row, cursor: "grab", userSelect: "none" } : S.row}
+    onMouseDown={drag ? startDrag(drag) : undefined}
+    onDoubleClick={drag ? resetPos(drag) : undefined}
+    title={drag ? "Drag to move. Double-click to put back." : undefined}
+  >
     <span>
       {prompt}
       <span style={{ animation: "rt-blink 2s step-end infinite" }}>_</span>

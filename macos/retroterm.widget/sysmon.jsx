@@ -2,16 +2,13 @@
 import { run } from "uebersicht";
 import { CONFIG } from "./lib/config.js";
 import { T, rgba, barLine, scale, shellQuote } from "./lib/core.js";
-import { S, Keyframes, Scanlines, Header, Rule, Histogram } from "./lib/ui.jsx";
+import { S, Keyframes, Scanlines, Header, Rule, Histogram, placement } from "./lib/ui.jsx";
 
 const W = 340;
 
 export const refreshFrequency = 2000;
 export const command = "bash retroterm.widget/lib/sysmon.sh";
-export const className = `
-  top: ${CONFIG.position.sysmon.top}px;
-  right: ${CONFIG.position.sysmon.right}px;
-`;
+export const className = placement("sysmon");
 
 export const initialState = { data: null, cpuHist: [] };
 
@@ -38,7 +35,7 @@ export const render = ({ data, cpuHist }) => {
   return (
     <div style={S.panel(W)}>
       <Keyframes />
-      <Header prompt="C:\> SYSMON.EXE" />
+      <Header drag="sysmon" prompt="C:\> SYSMON.EXE" />
       <Rule />
       <div style={color(cpu)}>{barLine("CPU", cpu)}</div>
       <Histogram samples={cpuHist} width={W - 34} />

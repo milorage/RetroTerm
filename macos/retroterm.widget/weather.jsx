@@ -4,17 +4,14 @@ import { run } from "uebersicht";
 import { CONFIG } from "./lib/config.js";
 import { T, rgba, weatherUrl, parseWeather, shellQuote } from "./lib/core.js";
 import { GRIDS } from "./lib/grids.js";
-import { S, Keyframes, Scanlines, Header, Rule, Pixel } from "./lib/ui.jsx";
+import { S, Keyframes, Scanlines, Header, Rule, Pixel, placement } from "./lib/ui.jsx";
 
 const W = 340;
 const POLL = CONFIG.weather.pollMinutes * 60000;
 const cache = { data: null, next: 0 };
 
 export const refreshFrequency = 1000;
-export const className = `
-  top: ${CONFIG.position.weather.top}px;
-  right: ${CONFIG.position.weather.right}px;
-`;
+export const className = placement("weather");
 
 export const command = async (dispatch) => {
   if (Date.now() >= cache.next) {
@@ -42,7 +39,7 @@ export const render = ({ data }) => {
   return (
     <div style={S.panel(W)} onMouseUp={refresh}>
       <Keyframes />
-      <Header prompt={"C:\\> WEATHER.EXE " + CONFIG.weather.zip} />
+      <Header drag="weather" prompt={"C:\\> WEATHER.EXE " + CONFIG.weather.zip} />
       <Rule />
       <div style={{ display: "flex", alignItems: "flex-start", marginTop: 8 }}>
         <div style={{ ...S.click, marginLeft: 4 }} onClick={nws} title="Open NWS forecast">
