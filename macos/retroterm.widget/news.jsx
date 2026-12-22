@@ -74,13 +74,14 @@ export const render = ({ all, query, outages }, dispatch) => {
   const footer = query ? (
     `${items.length} HITS FOR '${query.toUpperCase().slice(0, 18)}' IN ${all.length} ITEMS` + poll
   ) : (
-    <>
+    // a <span>, not a <>fragment</>: Übersicht's JSX pragma has no React in scope, so React.Fragment throws
+    <span>
       {`${items.length} ITEMS  .  ${CONFIG.news.feeds.length} FEEDS  .  `}
       <span style={outages >= OUTAGE_ALERT ? S.warn : null} title={`Outage headlines in the last ${OUTAGE_DAYS} days`}>
         {`OUTAGES ${OUTAGE_DAYS}D: ${outages}`}
       </span>
       {poll}
-    </>
+    </span>
   );
 
   return (
