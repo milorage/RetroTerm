@@ -46,6 +46,7 @@ Each folder also has an `uninstall.sh`. It restores the previous icons/icon them
 - Tick *Launch Übersicht when I log in* in Übersicht's preferences.
 - macOS may ask Terminal for permission to change the Documents/Downloads icons. Allow it, or use `--no-folder-icons`.
 - Claude Terminal: `~/Applications/Claude Terminal.app`. It uses iTerm2 if installed, otherwise recolors Terminal.app.
+- Terminal.app profile: double-click `macos/terminal/RetroTerm-Cyberpunk.terminal` to add a profile that runs `claude` (it is named after the file; rename it in Settings > Profiles). Rebuild it on a Mac with `swift tools/build-terminal-app-profiles.swift [theme]`.
 
 ## Fonts
 Windows uses **Consolas**. macOS and Linux use Consolas if you have it, otherwise **Inconsolata** (installed for you), which looks very close.
