@@ -5,7 +5,7 @@
 // Terminal names an imported profile after the file, so rename it in Settings > Profiles if you like.
 import AppKit
 
-let opacity: CGFloat = 0.85   // background only; lower = more see-through
+let opacity: CGFloat = 0.70   // background only; lower = more see-through
 let args = CommandLine.arguments
 let theme = args.count > 1 ? args[1] : "cyberpunk"
 let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
