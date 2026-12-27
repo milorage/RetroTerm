@@ -8,6 +8,8 @@ Green/amber phosphor-terminal desktop for **Windows, macOS and Linux**:
 - **NEWSFEED.EXE**: security-news ticker (hacks, breaches, ransomware, exploits) from 7 RSS feeds,
   with tags, a search box, and CLR/WEB buttons. Outage headlines get an OUTAGE tag, and the footer counts
   them over 7 days ("OUTAGES 7D: n"); the counter turns the warning color at 3 or more.
+- **CLAUDE.EXE** (macOS only): Claude plan limits (5-hour and weekly, whole account) and today's Claude Code
+  tokens, added up over every login and Mac you set up. See the macOS notes.
 - **Claude Terminal**: Claude Code in a green or amber phosphor terminal.
 - **Icons**: dot-matrix icons for Documents, Downloads, Pictures, Music and Videos, plus the
   Claude Terminal and SomaFM launchers. A second set, **Neon**, has contemporary line icons in lime,
@@ -45,6 +47,11 @@ Each folder also has an `uninstall.sh`. It restores the previous icons/icon them
 - Settings: `~/Library/Application Support/Übersicht/widgets/retroterm.widget/lib/config.js`.
 - Tick *Launch Übersicht when I log in* in Übersicht's preferences.
 - macOS may ask Terminal for permission to change the Documents/Downloads icons. Allow it, or use `--no-folder-icons`.
+- CLAUDE.EXE: run `bash macos/claude-usage-setup.sh [name]` once in every login that uses Claude Code (`--remove` undoes it).
+  It needs `jq` and a Pro or Max plan, and every login must use the same Claude account. It adds a silent `statusLine` command to
+  `~/.claude/settings.json`; each time Claude Code replies, that saves the plan limits and today's token counts (no conversations)
+  to `/Users/Shared/claude-usage/<name>.json`. To combine several Macs, sync that folder, for example with Syncthing
+  (ignore permissions on). Keep scripts out of it: anyone who can write there could then run code in your other logins.
 - Claude Terminal: `~/Applications/Claude Terminal.app`. It uses iTerm2 if installed, otherwise recolors Terminal.app.
 - Terminal.app profile: double-click `macos/terminal/RetroTerm-Cyberpunk.terminal` to add a profile that runs `claude` (it is named after the file; rename it in Settings > Profiles). Rebuild it on a Mac with `swift tools/build-terminal-app-profiles.swift [theme]`.
 

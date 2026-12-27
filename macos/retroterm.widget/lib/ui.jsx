@@ -47,12 +47,14 @@ export const Scanlines = () => (
 // ---------- moveable panels ----------
 // A dragged panel's {top, right} is kept in localStorage, so it stays put across reloads and restarts.
 const POS_KEY = "rt.pos.";
+// Panels newer than the user's config.js (install.sh keeps the old one) start here.
+const defaultPos = (name) => CONFIG.position[name] || { claude: { top: 40, right: 880 } }[name];
 const savedPos = (name) => {
   try {
     const p = JSON.parse(localStorage.getItem(POS_KEY + name) || "null");
     if (p && Number.isFinite(p.top) && Number.isFinite(p.right)) return p;
   } catch (e) {}
-  return CONFIG.position[name];
+  return defaultPos(name);
 };
 
 // For a widget's className: its saved position, else the one in config.js
@@ -99,7 +101,7 @@ const startDrag = (name) => (e) => {
 const resetPos = (name) => (e) => {
   const el = widgetEl(e.currentTarget);
   try { localStorage.removeItem(POS_KEY + name); } catch (err) {}
-  const p = CONFIG.position[name];
+  const p = defaultPos(name);
   if (el && p) { el.style.top = p.top + "px"; el.style.right = p.right + "px"; }
 };
 

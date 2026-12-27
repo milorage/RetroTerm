@@ -15,6 +15,7 @@ export const CONFIG = {
     weather: { top: 40, right: 20 },
     sysmon: { top: 390, right: 20 }, // below weather; grows downward as drives are plugged in
     news: { top: 40, right: 380 },
+    claude: { top: 40, right: 880 }, // left of news
   },
 
   sysmon: {
@@ -22,6 +23,10 @@ export const CONFIG = {
     maxDrives: 10,
     // Names shown for particular mount points (otherwise the volume name is used)
     labels: { "/System/Volumes/Data": "MAC HD", "/": "MAC HD" },
+  },
+
+  claude: {
+    warnAt: 80, // % of a plan limit at which its bar changes color
   },
 
   weather: {
