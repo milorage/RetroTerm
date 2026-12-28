@@ -88,6 +88,11 @@ mkdir -p "$SUPPORT/terminal" "$HOME/Library/Application Support/iTerm2/DynamicPr
 cp "$SRC/terminal/"* "$SUPPORT/terminal/"
 cp "$SRC/terminal/iterm-dynamic-profiles.json" "$HOME/Library/Application Support/iTerm2/DynamicProfiles/RetroTerm.json"
 
+if [ -d /System/Applications/Utilities/Terminal.app ]; then
+  say "Adding Terminal.app profiles (windows open and close while it does)"
+  bash "$SRC/terminal-profiles.sh" || warn "Some Terminal profiles were not added; re-run: bash $SRC/terminal-profiles.sh"
+fi
+
 case "$THEME" in
   amber) PROFILE="Claude (RetroTerm Amber)" ;; white) PROFILE="Claude (RetroTerm White)" ;;
   cyberpunk) PROFILE="Claude (RetroTerm Cyberpunk)" ;; *) PROFILE="Claude (RetroTerm)" ;;

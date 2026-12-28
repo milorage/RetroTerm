@@ -1276,8 +1276,6 @@
 	AG0AdACBAIcAlACpALwAvgDtAR8BIQEjASUBLAExATcBOQE7AT0NiQ2ODZkNog2vDbIN
 	vw3IDc0N1QAAAAAAAAIBAAAAAAAAACoAAAAAAAAAAAAAAAAAAA3Y
 	</data>
-	<key>CommandString</key>
-	<string>claude</string>
 	<key>CursorColor</key>
 	<data>
 	YnBsaXN0MDDUAQIDBAUGBwpYJHZlcnNpb25ZJGFyY2hpdmVyVCR0b3BYJG9iamVjdHMS
@@ -1366,8 +1364,6 @@
 	<true/>
 	<key>ProfileCurrentVersion</key>
 	<real>2.0699999999999998</real>
-	<key>RunCommandAsShell</key>
-	<false/>
 	<key>SelectionColor</key>
 	<data>
 	YnBsaXN0MDDUAQIDBAUGBwpYJHZlcnNpb25ZJGFyY2hpdmVyVCR0b3BYJG9iamVjdHMS

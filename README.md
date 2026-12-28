@@ -53,7 +53,9 @@ Each folder also has an `uninstall.sh`. It restores the previous icons/icon them
   to `/Users/Shared/claude-usage/<name>.json`. To combine several Macs, sync that folder, for example with Syncthing
   (ignore permissions on). Keep scripts out of it: anyone who can write there could then run code in your other logins.
 - Claude Terminal: `~/Applications/Claude Terminal.app`. It uses iTerm2 if installed, otherwise recolors Terminal.app.
-- Terminal.app profile: double-click `macos/terminal/RetroTerm-Cyberpunk.terminal` to add a profile that runs `claude` (it is named after the file; rename it in Settings > Profiles). Rebuild it on a Mac with `swift tools/build-terminal-app-profiles.swift [theme]`.
+- Terminal.app and iTerm2 profiles: `install.sh` adds two sets in green, amber, white and cyberpunk. `RetroTerm-<Theme>` is a normal shell; `Claude-<Theme>` runs `claude` (in iTerm2: `RetroTerm <Theme>` and `Claude (RetroTerm <Theme>)`, green being just `Claude (RetroTerm)`).
+  To add only the Terminal.app ones, run `bash macos/terminal-profiles.sh` (`--remove` deletes them); windows open and close while it works, and profiles you already have are left alone.
+  Rebuild the files on a Mac with `swift tools/build-terminal-app-profiles.swift [theme ...]`.
 
 ## Fonts
 Windows uses **Consolas**. macOS and Linux use Consolas if you have it, otherwise **Inconsolata** (installed for you), which looks very close.
