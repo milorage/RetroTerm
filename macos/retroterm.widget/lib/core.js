@@ -82,6 +82,16 @@ export const parseWeather = (raw) => {
   };
 };
 
+// ---------- to-do ----------
+// "- [ ] call Bob" / "- [x] done" / "- [ ] ! urgent"; n is the line number, line the exact text (for todo.sh)
+export const parseTodo = (raw) =>
+  raw.split("\n").flatMap((line, i) => {
+    const m = line.match(/^[ \t]*[-*] \[([ xX])\] (.*)$/);
+    if (!m || !m[2].trim()) return [];
+    const text = m[2].trim(), urgent = /^!\s*\S/.test(text);
+    return [{ n: i + 1, line, done: m[1] !== " ", urgent, text: urgent ? text.replace(/^!\s*/, "") : text }];
+  });
+
 // ---------- news ----------
 // Outage wording. Deliberately no bare "down" (takedown, shutdown) or "disrupt" (police "disrupt botnet").
 const OUTAGE_RE = /outage|downtime|\b(went|goes|go|is) down\b|knock.*offline|(taken|went|goes) offline|service disruption|disrupt(s|ed) service/;
