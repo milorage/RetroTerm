@@ -93,7 +93,8 @@ macos/         install.sh, uninstall.sh, retroterm.widget/ (Übersicht), icons/*
 linux/         install.sh, uninstall.sh, conky/, lua/, bin/, icons/ (icon themes), terminal/
 ```
 
-## Test status (2026-11-15)
+## Test status (2026-12-27)
 - Windows: running daily. Drive detection was tested by mapping and removing a drive letter.
-- macOS and Linux: written and checked on Windows (shell syntax, generated files), but **not yet run
-  on a real Mac or Linux desktop**. Expect a round of small fixes on first run.
+- macOS: tested on a Mac Studio (two logins) and a MacBook. All four widgets work (SYSMON, WEATHER,
+  NEWSFEED, CLAUDE), including the cyberpunk theme and CLAUDE.EXE combining both logins.
+- Linux: tested in a Debian VM.
