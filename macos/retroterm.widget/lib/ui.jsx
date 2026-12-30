@@ -51,7 +51,7 @@ export const Scanlines = () => (
 // A dragged panel's {top, right} is kept in localStorage, so it stays put across reloads and restarts.
 const POS_KEY = "rt.pos.";
 // Panels newer than the user's config.js (install.sh keeps the old one) start here.
-const defaultPos = (name) => CONFIG.position[name] || { claude: { top: 40, right: 880 } }[name];
+const defaultPos = (name) => CONFIG.position[name] || { claude: { top: 40, right: 880 }, todo: { top: 450, right: 880 } }[name];
 const savedPos = (name) => {
   try {
     const p = JSON.parse(localStorage.getItem(POS_KEY + name) || "null");

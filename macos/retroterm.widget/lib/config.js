@@ -16,6 +16,7 @@ export const CONFIG = {
     sysmon: { top: 390, right: 20 }, // below weather; grows downward as drives are plugged in
     news: { top: 40, right: 380 },
     claude: { top: 40, right: 880 }, // left of news
+    todo: { top: 450, right: 880 }, // below claude; grows downward as items are added
   },
 
   sysmon: {
@@ -27,6 +28,11 @@ export const CONFIG = {
 
   claude: {
     warnAt: 80, // % of a plan limit at which its bar changes color
+  },
+
+  todo: {
+    file: "~/.config/retroterm/todo.txt", // plain text, one "- [ ] item" per line
+    items: 12, // most items shown at once
   },
 
   weather: {
