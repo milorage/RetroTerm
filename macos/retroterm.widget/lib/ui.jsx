@@ -1,6 +1,8 @@
 // RetroTerm shared UI pieces for the macOS widgets.
+import { run } from "uebersicht";
 import { CONFIG } from "./config.js";
-import { T, rgba, hhmm } from "./core.js";
+import { T, THEMES, rgba, hhmm, panelTheme, setPanelTheme, shellQuote } from "./core.js";
+import { openMenu } from "./menu.js";
 
 const glow = (c, r = 3, a = 0.47) => `0 0 ${r}px ${rgba(c, a)}`;
 
@@ -21,8 +23,9 @@ export const S = {
     textShadow: glow(T.fg),
     overflow: "hidden",
   }),
-  dim: { color: rgba(T.dim), textShadow: glow(T.dim, 2, 0.35) },
-  warn: { color: rgba(T.warn), textShadow: glow(T.warn, 3, 0.4) },
+  // getters: the panel's theme is applied after this file loads
+  get dim() { return { color: rgba(T.dim), textShadow: glow(T.dim, 2, 0.35) }; },
+  get warn() { return { color: rgba(T.warn), textShadow: glow(T.warn, 3, 0.4) }; },
   row: { display: "flex", justifyContent: "space-between", alignItems: "baseline" },
   click: { cursor: "pointer" },
 };
@@ -72,7 +75,7 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const SNAP = 5;
 
 const startDrag = (name) => (e) => {
-  if (e.button !== 0) return;
+  if (e.button !== 0 || e.ctrlKey) return; // control-click is a right-click
   const el = widgetEl(e.currentTarget);
   if (!el) return;
   e.preventDefault();
@@ -98,11 +101,42 @@ const startDrag = (name) => (e) => {
   window.addEventListener("mouseup", up);
 };
 
-const resetPos = (name) => (e) => {
-  const el = widgetEl(e.currentTarget);
+const resetPos = (name, el) => {
   try { localStorage.removeItem(POS_KEY + name); } catch (err) {}
   const p = defaultPos(name);
   if (el && p) { el.style.top = p.top + "px"; el.style.right = p.right + "px"; }
+};
+
+// ---------- right-click menu ----------
+const CFG = "retroterm.widget/lib/config.js"; // run() starts in the widgets folder
+
+const setAllThemes = (key) => {
+  Object.keys(CONFIG.position).concat("claude").forEach((name) => setPanelTheme(name, ""));
+  if (key === CONFIG.theme) window.location.reload();
+  else run(`sed -i '' 's/^\\( *theme: \\)"[a-z]*"/\\1"${key}"/' ${CFG}`); // Übersicht then rebuilds every panel
+};
+
+const hide = (id) =>
+  run("osascript -e " + shellQuote(`tell application id "tracesOf.Uebersicht" to set hidden of widget id "${id}" to true`));
+
+// onContextMenu handler for a panel
+export const panelMenu = (name) => (e) => {
+  e.preventDefault();
+  const el = widgetEl(e.currentTarget), own = panelTheme(name);
+  const pick = (key) => () => { setPanelTheme(name, key); window.location.reload(); };
+  const themes = Object.keys(THEMES);
+  openMenu(e.clientX, e.clientY, [
+    { head: "THEME /THIS PANEL" },
+    { label: "SAME AS ALL", on: !own, action: pick("") },
+    ...themes.map((k) => ({ label: k.toUpperCase(), on: own === k, action: pick(k) })),
+    { rule: true },
+    { head: "THEME /ALL PANELS" },
+    ...themes.map((k) => ({ label: k.toUpperCase(), on: CONFIG.theme === k, action: () => setAllThemes(k) })),
+    { rule: true },
+    { label: "RESET POSITION", action: () => resetPos(name, el) },
+    { label: "HIDE PANEL", action: () => hide(el.id) }, // back again from Übersicht's menu bar icon
+    { label: "REFRESH ALL", action: () => window.location.reload() },
+  ]);
 };
 
 // Title bar; with `drag` set to the panel's name (a key of CONFIG.position) it is also the drag handle.
@@ -110,8 +144,8 @@ export const Header = ({ prompt, drag }) => (
   <div
     style={drag ? { ...S.row, cursor: "grab", userSelect: "none" } : S.row}
     onMouseDown={drag ? startDrag(drag) : undefined}
-    onDoubleClick={drag ? resetPos(drag) : undefined}
-    title={drag ? "Drag to move. Double-click to put back." : undefined}
+    onDoubleClick={drag ? (e) => resetPos(drag, widgetEl(e.currentTarget)) : undefined}
+    title={drag ? "Drag to move. Double-click to put back. Right-click for the menu." : undefined}
   >
     <span>
       {prompt}

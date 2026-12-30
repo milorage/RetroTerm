@@ -1,8 +1,10 @@
 // RetroTerm SYSMON.EXE - CPU / memory / drives (drives appear and vanish as they are plugged in)
 import { run } from "uebersicht";
 import { CONFIG } from "./lib/config.js";
-import { T, rgba, barLine, scale, shellQuote } from "./lib/core.js";
-import { S, Keyframes, Scanlines, Header, Rule, Histogram, placement } from "./lib/ui.jsx";
+import { T, rgba, barLine, scale, shellQuote, applyTheme } from "./lib/core.js";
+import { S, Keyframes, Scanlines, Header, Rule, Histogram, placement, panelMenu } from "./lib/ui.jsx";
+
+applyTheme("sysmon");
 
 const W = 340;
 
@@ -33,7 +35,7 @@ export const render = ({ data, cpuHist }) => {
   const drives = data ? data.drives.slice(0, CONFIG.sysmon.maxDrives) : [];
 
   return (
-    <div style={S.panel(W)}>
+    <div style={S.panel(W)} onContextMenu={panelMenu("sysmon")}>
       <Keyframes />
       <Header drag="sysmon" prompt="C:\> SYSMON.EXE" />
       <Rule />

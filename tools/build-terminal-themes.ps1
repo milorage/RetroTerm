@@ -67,6 +67,11 @@ foreach ($theme in $themes) {
   for ($i = 0; $i -lt 16; $i++) { $k += "color$i $($a[$i])`n" }
   W (Join-Path $lin "kitty-$theme.conf") $k
 
+  # ---------- Ghostty theme (file name = theme name) ----------
+  $gh = "background = $($t.background)`nforeground = $($t.foreground)`ncursor-color = $($t.cursor)`ncursor-text = $($t.background)`nselection-background = $($t.selection)`nselection-foreground = $($a[15])`n"
+  for ($i = 0; $i -lt 16; $i++) { $gh += "palette = $i=$($a[$i])`n" }
+  W (Join-Path $mac "ghostty\RetroTerm-$Cap") $gh
+
   # ---------- alacritty (toml) ----------
   $al = "# RetroTerm $Cap for Alacritty`n[font]`nsize = 12.0`nnormal = { family = `"Inconsolata`" }`n`n[window]`npadding = { x = 14, y = 14 }`n`n[cursor]`nstyle = { shape = `"Block`", blinking = `"Never`" }`n`n"
   $al += "[colors.primary]`nbackground = `"$($t.background)`"`nforeground = `"$($t.foreground)`"`n`n[colors.cursor]`ncursor = `"$($t.cursor)`"`ntext = `"$($t.background)`"`n`n[colors.selection]`nbackground = `"$($t.selection)`"`ntext = `"$($a[15])`"`n`n"

@@ -46,6 +46,7 @@ Each folder also has an `uninstall.sh`. It restores the previous icons/icon them
 ### macOS notes
 - Settings: `~/Library/Application Support/Übersicht/widgets/retroterm.widget/lib/config.js`.
 - Tick *Launch Übersicht when I log in* in Übersicht's preferences.
+- Right-click a panel for its menu: theme (this panel or all), reset position, hide, refresh. Bring a hidden panel back from Übersicht's menu bar icon.
 - macOS may ask Terminal for permission to change the Documents/Downloads icons. Allow it, or use `--no-folder-icons`.
 - CLAUDE.EXE: run `bash macos/claude-usage-setup.sh [name]` once in every login that uses Claude Code (`--remove` undoes it).
   It needs `jq` and a Pro or Max plan, and every login must use the same Claude account. It adds a silent `statusLine` command to
@@ -54,6 +55,7 @@ Each folder also has an `uninstall.sh`. It restores the previous icons/icon them
   (ignore permissions on). Keep scripts out of it: anyone who can write there could then run code in your other logins.
 - Claude Terminal: `~/Applications/Claude Terminal.app`. It uses iTerm2 if installed, otherwise recolors Terminal.app.
 - Terminal.app profile: double-click `macos/terminal/RetroTerm-Cyberpunk.terminal` to add a profile that runs `claude` (it is named after the file; rename it in Settings > Profiles). Rebuild it on a Mac with `swift tools/build-terminal-app-profiles.swift [theme]`.
+- Ghostty: if it is installed, `install.sh` copies the four themes to `~/.config/ghostty/themes`. Put `theme = RetroTerm-Cyberpunk` (or `-Green`, `-Amber`, `-White`) in your Ghostty config to use one. After uninstalling, remove that line.
 
 ## Fonts
 Windows uses **Consolas**. macOS and Linux use Consolas if you have it, otherwise **Inconsolata** (installed for you), which looks very close.

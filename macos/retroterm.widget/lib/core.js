@@ -8,7 +8,26 @@ export const THEMES = {
   white: { fg: [232, 238, 255], dim: [118, 126, 145], bg: [8, 9, 13], warn: [255, 95, 70] },
   cyberpunk: { fg: [0, 240, 255], dim: [230, 0, 160], bg: [12, 3, 22], warn: [255, 225, 0] },
 };
-export const T = THEMES[CONFIG.theme] || THEMES.green;
+// The colors in use. Each widget is bundled separately, so every panel has its own T.
+export const T = { ...(THEMES[CONFIG.theme] || THEMES.green) };
+
+// A panel's own theme, picked in its right-click menu; "" = follow CONFIG.theme
+const THEME_KEY = "rt.theme.";
+export const panelTheme = (name) => {
+  try {
+    const key = localStorage.getItem(THEME_KEY + name);
+    if (THEMES[key]) return key;
+  } catch (e) {}
+  return "";
+};
+export const setPanelTheme = (name, key) => {
+  try {
+    if (key) localStorage.setItem(THEME_KEY + name, key);
+    else localStorage.removeItem(THEME_KEY + name);
+  } catch (e) {}
+};
+// Called by each widget as it loads, before anything reads T
+export const applyTheme = (name) => { Object.assign(T, THEMES[panelTheme(name)] || {}); };
 export const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 // ---------- text helpers ----------

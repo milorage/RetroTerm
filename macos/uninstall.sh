@@ -14,4 +14,5 @@ JXA
 fi
 rm -rf "$WIDGETS/retroterm.widget" "$HOME/Applications/Claude Terminal.app" "$HOME/Applications/SomaFM.app" "$SUPPORT"
 rm -f "$HOME/Library/Application Support/iTerm2/DynamicProfiles/RetroTerm.json"
+for t in Amber Cyberpunk Green White; do rm -f "$HOME/.config/ghostty/themes/RetroTerm-$t"; done
 echo "RetroTerm removed."

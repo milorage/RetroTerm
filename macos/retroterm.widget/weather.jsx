@@ -2,9 +2,11 @@
 // Click the icon for the NWS forecast; middle-click to refresh.
 import { run } from "uebersicht";
 import { CONFIG } from "./lib/config.js";
-import { T, rgba, weatherUrl, parseWeather, shellQuote } from "./lib/core.js";
+import { T, rgba, weatherUrl, parseWeather, shellQuote, applyTheme } from "./lib/core.js";
 import { GRIDS } from "./lib/grids.js";
-import { S, Keyframes, Scanlines, Header, Rule, Pixel, placement } from "./lib/ui.jsx";
+import { S, Keyframes, Scanlines, Header, Rule, Pixel, placement, panelMenu } from "./lib/ui.jsx";
+
+applyTheme("weather");
 
 const W = 340;
 const POLL = CONFIG.weather.pollMinutes * 60000;
@@ -37,7 +39,7 @@ export const render = ({ data }) => {
   const w = data;
   const days = w ? w.days.slice(0, 4) : [];
   return (
-    <div style={S.panel(W)} onMouseUp={refresh}>
+    <div style={S.panel(W)} onContextMenu={panelMenu("weather")} onMouseUp={refresh}>
       <Keyframes />
       <Header drag="weather" prompt={"C:\\> WEATHER.EXE " + CONFIG.weather.zip} />
       <Rule />

@@ -1,8 +1,10 @@
 // RetroTerm CLAUDE.EXE - Claude plan limits (whole account) and today's Claude Code tokens
 // (every login and Mac that ran macos/claude-usage-setup.sh)
 import { CONFIG } from "./lib/config.js";
-import { barLine, pad, lpad } from "./lib/core.js";
-import { S, Keyframes, Scanlines, Header, Rule, placement } from "./lib/ui.jsx";
+import { barLine, pad, lpad, applyTheme } from "./lib/core.js";
+import { S, Keyframes, Scanlines, Header, Rule, placement, panelMenu } from "./lib/ui.jsx";
+
+applyTheme("claude");
 
 const W = 340;
 
@@ -53,7 +55,7 @@ export const render = ({ data }) => {
     <div>{label + lpad(data ? count(logins.reduce((sum, l) => sum + l.today[key], 0)) : "--", 34 - label.length)}</div>
   );
   return (
-    <div style={S.panel(W)}>
+    <div style={S.panel(W)} onContextMenu={panelMenu("claude")}>
       <Keyframes />
       <Header drag="claude" prompt="C:\> CLAUDE.EXE" />
       <Rule />

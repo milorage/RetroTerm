@@ -85,7 +85,11 @@ fi
 # ------------------------------------------------------------------ Claude terminal
 say "Installing Claude terminal profiles"
 mkdir -p "$SUPPORT/terminal" "$HOME/Library/Application Support/iTerm2/DynamicProfiles" "$APPS"
-cp "$SRC/terminal/"* "$SUPPORT/terminal/"
+cp -R "$SRC/terminal/"* "$SUPPORT/terminal/"
+if [ -d /Applications/Ghostty.app ] || [ -d "$APPS/Ghostty.app" ]; then   # themes only; the Ghostty config is left alone
+  mkdir -p "$HOME/.config/ghostty/themes"
+  cp "$SRC/terminal/ghostty/"* "$HOME/.config/ghostty/themes/"
+fi
 cp "$SRC/terminal/iterm-dynamic-profiles.json" "$HOME/Library/Application Support/iTerm2/DynamicProfiles/RetroTerm.json"
 
 case "$THEME" in

@@ -2,8 +2,10 @@
 // Click a headline to open it; click the search box to search; middle-click to re-poll.
 import { run } from "uebersicht";
 import { CONFIG } from "./lib/config.js";
-import { T, rgba, parseFeeds, filterNews, metaLine, webSearchUrl, shellQuote, outageHistory, OUTAGE_DAYS, OUTAGE_ALERT } from "./lib/core.js";
-import { S, Keyframes, Scanlines, Header, Rule, placement } from "./lib/ui.jsx";
+import { T, rgba, parseFeeds, filterNews, metaLine, webSearchUrl, shellQuote, outageHistory, OUTAGE_DAYS, OUTAGE_ALERT, applyTheme } from "./lib/core.js";
+import { S, Keyframes, Scanlines, Header, Rule, placement, panelMenu } from "./lib/ui.jsx";
+
+applyTheme("news");
 
 const W = 480;
 const POLL = CONFIG.news.pollMinutes * 60000;
@@ -82,7 +84,7 @@ export const render = ({ all, query, outages }, dispatch) => {
   );
 
   return (
-    <div style={S.panel(W)} onMouseUp={refresh}>
+    <div style={S.panel(W)} onContextMenu={panelMenu("news")} onMouseUp={refresh}>
       <Keyframes />
       <style>{`.rt-title:hover { text-decoration: underline; }`}</style>
       <Header drag="news" prompt="C:\> NEWSFEED.EXE /SEC /BREACH" />
