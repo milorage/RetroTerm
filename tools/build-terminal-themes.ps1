@@ -9,7 +9,7 @@ function Rgb($hex) { $h = $hex.TrimStart('#'); ,@([Convert]::ToInt32($h.Substrin
 $names = @('black','red','green','yellow','blue','magenta','cyan','white')
 
 $mac = Join-Path $Root 'macos\terminal'; $lin = Join-Path $Root 'linux\terminal'; $win = Join-Path $Root 'windows'
-$dyn = @()
+$dyn = @(); $dynShell = @()
 $themes = @($P.PSObject.Properties | Where-Object { $_.Name -notlike '$*' } | ForEach-Object Name)   # every theme in palette.json
 foreach ($theme in $themes) {
   $t = $P.$theme.terminal; $Cap = (Get-Culture).TextInfo.ToTitleCase($theme)
@@ -35,7 +35,7 @@ foreach ($theme in $themes) {
   $plist += "</dict>`n</plist>`n"
   W (Join-Path $mac "RetroTerm-$Cap.itermcolors") $plist
 
-  # iTerm2 dynamic profile (colors + font + runs claude)
+  # iTerm2 dynamic profiles (colors + font): one runs claude, one is a normal shell
   function DynColor($hex) { $c = Rgb $hex; [ordered]@{ 'Color Space' = 'sRGB'; 'Red Component' = [math]::Round($c[0]/255,6); 'Green Component' = [math]::Round($c[1]/255,6); 'Blue Component' = [math]::Round($c[2]/255,6) } }
   $prof = [ordered]@{
     Name = $(if ($theme -eq 'green') { 'Claude (RetroTerm)' } else { "Claude (RetroTerm $Cap)" })
@@ -56,6 +56,9 @@ foreach ($theme in $themes) {
   }
   for ($i = 0; $i -lt 16; $i++) { $prof["Ansi $i Color"] = DynColor $a[$i] }
   $dyn += $prof
+  $shell = [ordered]@{}; foreach ($k in $prof.Keys) { if ($k -ne 'Command') { $shell[$k] = $prof[$k] } }
+  $shell['Name'] = "RetroTerm $Cap"; $shell['Guid'] = "retroterm-shell-$theme"; $shell['Custom Command'] = 'No'
+  $dynShell += $shell
 
   # Terminal.app colors as AppleScript 16-bit triples (used by the launcher)
   $bg = Rgb $t.background; $fg = Rgb $t.foreground
@@ -111,5 +114,5 @@ foreach ($theme in $themes) {
   for ($i = 0; $i -lt 8; $i++) { $wt[$wtNames[$i]] = $a[$i]; $wt['bright' + (Get-Culture).TextInfo.ToTitleCase($wtNames[$i])] = $a[$i+8] }
   W (Join-Path $win "windows-terminal-scheme-$theme.json") ($wt | ConvertTo-Json)
 }
-W (Join-Path $mac 'iterm-dynamic-profiles.json') (([ordered]@{ Profiles = $dyn }) | ConvertTo-Json -Depth 6)
+W (Join-Path $mac 'iterm-dynamic-profiles.json') (([ordered]@{ Profiles = @($dyn + $dynShell) }) | ConvertTo-Json -Depth 6)
 "terminal themes written"

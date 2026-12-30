@@ -10,6 +10,7 @@ Green/amber phosphor-terminal desktop for **Windows, macOS and Linux**:
   them over 7 days ("OUTAGES 7D: n"); the counter turns the warning color at 3 or more.
 - **CLAUDE.EXE** (macOS only): Claude plan limits (5-hour and weekly, whole account) and today's Claude Code
   tokens, added up over every login and Mac you set up. See the macOS notes.
+- **TODO.EXE** (macOS only): to-do list. Click an item to tick it off; ADD, CLR (remove ticked) and EDIT buttons.
 - **Claude Terminal**: Claude Code in a green or amber phosphor terminal.
 - **Icons**: dot-matrix icons for Documents, Downloads, Pictures, Music and Videos, plus the
   Claude Terminal and SomaFM launchers. A second set, **Neon**, has contemporary line icons in lime,
@@ -52,8 +53,12 @@ Each folder also has an `uninstall.sh`. It restores the previous icons/icon them
   `~/.claude/settings.json`; each time Claude Code replies, that saves the plan limits and today's token counts (no conversations)
   to `/Users/Shared/claude-usage/<name>.json`. To combine several Macs, sync that folder, for example with Syncthing
   (ignore permissions on). Keep scripts out of it: anyone who can write there could then run code in your other logins.
+- TODO.EXE: the list is a plain text file, `~/.config/retroterm/todo.txt` (one `- [ ] item` per line, `- [ ] ! item` for urgent),
+  so you can also edit it by hand. `todo.file` in `config.js` moves it; `uninstall.sh` leaves it alone.
 - Claude Terminal: `~/Applications/Claude Terminal.app`. It uses iTerm2 if installed, otherwise recolors Terminal.app.
-- Terminal.app profile: double-click `macos/terminal/RetroTerm-Cyberpunk.terminal` to add a profile that runs `claude` (it is named after the file; rename it in Settings > Profiles). Rebuild it on a Mac with `swift tools/build-terminal-app-profiles.swift [theme]`.
+- Terminal.app and iTerm2 profiles: `install.sh` adds two sets in green, amber, white and cyberpunk. `RetroTerm-<Theme>` is a normal shell; `Claude-<Theme>` runs `claude` (in iTerm2: `RetroTerm <Theme>` and `Claude (RetroTerm <Theme>)`, green being just `Claude (RetroTerm)`).
+  To add only the Terminal.app ones, run `bash macos/terminal-profiles.sh` (`--remove` deletes them); windows open and close while it works, and profiles you already have are left alone.
+  Rebuild the files on a Mac with `swift tools/build-terminal-app-profiles.swift [theme ...]`.
 
 ## Fonts
 Windows uses **Consolas**. macOS and Linux use Consolas if you have it, otherwise **Inconsolata** (installed for you), which looks very close.
